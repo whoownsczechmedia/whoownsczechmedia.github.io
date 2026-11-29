@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Komu patří česká média</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a typed register on dotted rules; each owner row unfolds into a short dossier. One deliberate white look, Arial stretched tall. */
+:root{
+  --paper:#ffffff;
+  --ink:#000000;
+  --rule:#000000;
+  --grey:#9a9a9a;
+  --red:#ff4500;
+  --blue:#0a2cff;
+  --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --k:1;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+a{color:inherit}
+a:focus-visible,[role="button"]:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* the tall, condensed-looking Arial used for names, media, shares and point numbers */
+.tall{font-weight:700;text-transform:uppercase;letter-spacing:-.01em;display:inline-block;transform:scaleY(1.22);transform-origin:center;line-height:1.1}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.band{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font-size:8.5px;font-weight:600;letter-spacing:.06em;padding-block:5px}
+/* stretched upwards like the headlines */
+.band>span{transform:scaleY(1.35);transform-origin:center}
+.band span{display:inline-block;padding-left:16px}
+.band a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* phone: the band scrolls so the whole text (and the MediaGuru link) gets seen; three identical copies -> move by one third for a seamless loop */
+@media (max-width:820px) and (prefers-reduced-motion:no-preference){
+  .band>span{padding-left:0}
+  .band .l-cs,.band .l-en{padding-left:0;animation:bandmove 38s linear infinite}
+  .band:active .l-cs,.band:active .l-en{animation-play-state:paused}
+}
+@keyframes bandmove{from{transform:translateX(0)}to{transform:translateX(-33.3333%)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:flex-end;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 0;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tools button{font:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+body:not(.en) .l-en,body.en .l-cs{display:none!important}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--paper);text-decoration:none;padding:0 6px}
+
+.wrap{padding-left:max(16px,3vw,env(safe-area-inset-left,0px));padding-right:max(16px,3vw,env(safe-area-inset-right,0px));padding-block:14px 48px;max-width:none;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+h1{font-weight:700;font-size:clamp(40px,8.4vw,104px);line-height:.98;letter-spacing:-.035em;margin:28px 0 calc(10px + .16em);transform:scaleY(1.16);transform-origin:top left;text-transform:uppercase;text-wrap:balance}
+.lede{max-width:68ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;margin-bottom:20px;align-items:center}
+.legend .k{display:inline-flex;gap:7px;align-items:center}
+
+.alert{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:12px;line-height:1;flex:none}
+.pill{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:1px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;line-height:1.4}
+.pill.grey{background:var(--grey);border-color:var(--grey);color:#fff}
+
+/* register */
+.head,.rowhead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,2.3fr) minmax(0,.65fr);gap:16px;align-items:center}
+.head{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px;border-bottom:2px dotted var(--rule)}
+/* the MEDIA label looks like the media squares below, so the squares read as media */
+.head>span:nth-child(2){justify-self:start;background:var(--ink);color:#fff;padding:2px 6px;font-weight:700}
+.row{border-bottom:2px dotted var(--rule)}
+.rowhead{padding:8px 0;cursor:pointer}
+.who{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;min-width:0}
+.nm{font-size:18px;text-decoration:none}
+.row[aria-expanded="true"] .nm .tw{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* names and shares can wrap on a phone: scale each word on its own line instead of the whole block, so lines never overlap */
+.nm.tall,.sh.tall{transform:none;line-height:1.28}
+.nm .tw,.sh .tw{display:inline-block;transform:scaleY(1.22)}
+.media{min-width:0;display:flex;flex-wrap:wrap;gap:3px 12px}
+.md{font-size:15px;color:var(--blue);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.dossier[hidden]{display:none}
+.rowhead .media{gap:4px}
+.rowhead .md{color:#fff;background:var(--ink);text-decoration:none;transform:none;font-size:13px;line-height:1.25;padding:1px 5px;white-space:nowrap}
+.sh{font-size:18px}
+.sh.small{font-size:12px;font-weight:400;text-transform:none;transform:none}
+.row.hot .nm,.row.hot .sh{color:var(--red)}
+.row.hot .who .pill:not(.grey){border-color:var(--red);color:var(--red)}
+/* public service media: whole line in grey to set it apart from private owners */
+.row.pub .nm,.row.pub .sh{color:var(--grey)}
+.row.pub .who .pill{border-color:var(--grey);color:var(--grey)}
+.row.pub .rowhead .md{background:var(--grey)}
+
+/* dossier */
+.dossier{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,2.3fr) minmax(0,.65fr);gap:16px;padding:6px 0 22px}
+.facts{min-width:0}
+.facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+.facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.facts dd{margin:0}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:12px;min-width:0}
+.points li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start}
+.points .no{font-size:18px}
+.points strong{font-weight:700}
+.src{font-size:12px}
+.outlets{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0;align-content:start}
+.outlets li{display:flex;flex-direction:column;gap:2px}
+.outlets .note{font-size:12px}
+
+.foot{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;font-size:12px}
+.foot h2{font-weight:700;text-transform:uppercase;font-size:15px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px dotted var(--rule)}
+.former{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 12px}
+.former div{padding:3px 0;border-bottom:2px dotted var(--rule)}
+.foot p{margin:0 0 6px;max-width:68ch}
+.igfoot{display:none}
+
+
+/* interactive pixel title: letters on black cells, a static snake joins the words, the pointer leaves a fading snake */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.title{container-type:inline-size;margin:22px 0 22px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.tgrid{position:relative}
+.tfine{display:grid}
+.tfine .cell{aspect-ratio:1/1;--t:0px;--b:0px;--l:0px;--r:0px;--tl:0px;--tr:0px;--bl:0px;--br:0px}
+.tfine .cell.on,.tfine .cell.trail,.tfine .cell.wc,.tfine .cell.fl{background:var(--ink)}
+.tfine .cell.wc{cursor:pointer}
+.tfine .cell.on,.tfine .cell.trail,.tfine .cell.wc,.tfine .cell.fl{box-shadow:0 0 0 .6px var(--ink)}
+/* white word: the cells turn white and one SVG outline per word draws a continuous black line (no seams between cells) */
+.tfine .cell.wc.w{box-shadow:none;background:var(--paper)}
+.wsvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.wsvg .wo{visibility:hidden}
+.wsvg .wo.w{visibility:visible}
+.wsvg .f{fill:var(--paper);shape-rendering:crispEdges}
+.wsvg .s{fill:none;stroke:var(--ink);stroke-width:2.5px;vector-effect:non-scaling-stroke;stroke-linecap:square;stroke-linejoin:miter}
+.glyph{z-index:2}
+/* every letter sits centred in a block of identical size; the block is ~20 % taller and wider than the letter incl. diacritics */
+.glyph{position:absolute;display:grid;place-items:center;pointer-events:none;color:#fff;font-weight:700;font-size:4.05cqw;line-height:1;text-transform:uppercase}
+.glyph span{display:block;transform:translateY(.06em) scaleY(1.58)}
+.web .tgrid{z-index:0;--T:calc(100cqw/13)}
+.tgrid::before{content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at center,var(--ink) 0 1px,transparent 1.4px);background-size:var(--T) var(--T);background-position:calc(3px - var(--T)/2) calc(3px - var(--T)/2)}
+.glyph.w{color:var(--ink)}
+/* phone: extra 8x8 black squares in the landing title, so it looks as dense as after a swipe */
+@media (max-width:820px){.web .tfine .cell.mx{background:var(--ink);box-shadow:0 0 0 .6px var(--ink)}}
+.title.igt{display:none}
+body.ig .title.web{display:none}
+body.ig .title.igt{display:block;width:100%;margin:0 0 calc(1.4cqw*var(--k))}
+.igt .tgrid{z-index:0;--T:calc(100cqw/24)}
+.igt .glyph{font-size:2.2cqw}
+.igt .glyph span{transform:translateY(.06em) scaleY(1.58)}
+body.ig .tall{transform:scaleY(1.3)}
+body.ig .nm.tall,body.ig .sh.tall{transform:none}
+body.ig .nm .tw,body.ig .sh .tw{transform:scaleY(1.3)}
+body.ig .rowhead .md{transform:none}
+
+/* Instagram landscape frame (1.91:1): register in two columns, shrunk by --k until it fits */
+body.ig .band,body.ig .top,body.ig .lede,body.ig .foot,body.ig .dossier,body.ig .legend .extra{display:none!important}
+body.ig .wrap{box-sizing:border-box;width:min(1080px,100%);max-width:none;container-type:inline-size;margin:12px auto 24px;padding:2.4cqw 2.4cqw 1.8cqw;font-size:calc(.85cqw*var(--k));display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--grey)}
+body.ig .head{font-size:calc(.68cqw*var(--k));gap:.9cqw;grid-template-columns:minmax(0,1.5fr) minmax(0,2.2fr) minmax(0,.75fr);padding-bottom:calc(.35cqw*var(--k))}
+body.ig .head>span:nth-child(2){padding:calc(.05cqw*var(--k)) calc(.3cqw*var(--k))}
+body.ig .row{break-inside:avoid}
+
+body.ig .legend{font-size:calc(.8cqw*var(--k));margin-bottom:calc(.9cqw*var(--k));gap:.4cqw 1.6cqw}
+body.ig .alert{width:calc(1.1cqw*var(--k));height:calc(1.1cqw*var(--k));font-size:calc(.75cqw*var(--k))}
+body.ig .pill{font-size:calc(.62cqw*var(--k));padding:0 .45cqw}
+body.ig .rowhead{gap:.9cqw;padding:calc(.42cqw*var(--k)) 0;grid-template-columns:minmax(0,1.5fr) minmax(0,2.2fr) minmax(0,.75fr)}
+body.ig .nm{font-size:calc(1.15cqw*var(--k))}
+body.ig .sh{font-size:calc(1.15cqw*var(--k));white-space:nowrap}
+body.ig .sh.small{font-size:calc(.75cqw*var(--k))}
+body.ig .rowhead .md{font-size:calc(.8cqw*var(--k));padding:calc(.05cqw*var(--k)) calc(.3cqw*var(--k))}
+body.ig .rowhead .media{gap:calc(.22cqw*var(--k))}
+body.ig .igfoot{display:flex;justify-content:space-between;gap:2cqw;margin-top:auto;padding-top:calc(1cqw*var(--k));font-size:calc(.72cqw*var(--k))}
+body.ig .igfoot strong{font-weight:700}
+
+/* ---------- public service media: explainer panel (opens in place of the dossier) ---------- */
+.dossier.pubd{display:block;padding:0}
+.pubgfx{--pg:#cfcfcf;--pd:#a2a2a2;--pad:clamp(18px,3vw,44px);--pw:145%;position:relative;isolation:isolate;overflow:clip;margin:6px 0 20px;padding:var(--pad);
+  background:var(--pg);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;align-items:start;color:var(--ink);font-size:14.5px;line-height:1.45}
+.pbox{position:relative;z-index:2;min-width:0;padding:30px 24px 26px;color:var(--ink)}
+.pbox a{color:inherit}
+.pbox.phead{color:#fff}
+.pbox.pnote{color:var(--blue)}
+.pbox>svg.edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.pbox p{margin:0 0 .6em}
+.pbox p:last-child{margin-bottom:0}
+.pbox a{text-underline-offset:2px}
+.pbox .src{font-size:11.5px;white-space:nowrap}
+.pbox .lbl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pno{font:700 clamp(30px,3.4vw,48px)/1 var(--sans);transform:scaleY(1.25);transform-origin:left center;display:inline-block}
+.pbox h3,.pbox h4{font-family:var(--sans);font-weight:700;text-transform:uppercase;line-height:1.3;margin:0 0 .45em}
+.tw{display:inline-block;transform:scaleY(1.22)}
+.pbox h3{font-size:clamp(22px,2.5vw,36px);letter-spacing:-.005em}
+/* the panel title wraps differently on desktop and phone (phone: '… a kým jsou / placená?') */
+.pbox h3 .tmb{display:none}
+@media (max-width:820px){.pbox h3 .tdk{display:none}.pbox h3 .tmb{display:inline}}
+.pbox h4{font-size:clamp(17px,1.6vw,22px)}
+.pbox.big h3{font-size:clamp(28px,3.6vw,54px);margin-bottom:.45em}
+.ptag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.ptag.now{background:#fff;color:var(--ink)}
+.ptag.prop{background:transparent;color:#fff}
+.ptag.risk{background:var(--grey);border-color:var(--grey);color:#fff}
+.pnum{font:700 clamp(30px,3.4vw,46px)/1.2 var(--sans);display:block;margin:2px 0 8px;white-space:nowrap}
+.pnum small{font-size:.42em;font-weight:700;letter-spacing:.02em}
+/* the chain is always two lines: Parliament ➜ council ➜ / director ➜ institution */
+.pchain{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px}
+.pchain .ln{display:flex;flex-wrap:nowrap;align-items:baseline;gap:5px;white-space:nowrap}
+.pchain b{display:inline-block;color:var(--blue);font-family:var(--sans);font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.3;text-transform:uppercase}
+.pchain i{font-style:normal;font-size:12.5px;padding:0 2px;white-space:nowrap}
+.pchain i::after{content:" \279C"}
+.pmeta{font-size:12px;color:inherit;letter-spacing:.05em;text-transform:uppercase;margin:0 0 10px}
+/* photos: 15 % wider than their grid cell; the picture sits under the boxes (z 1 < 2), its credit above everything (z 3) so it is never hidden */
+/* desktop: photos are much wider than their cell and run out to the panel edge; the negative bottom margin keeps them from stretching the grid rows */
+.pphoto{position:relative;z-index:auto;min-width:0;width:var(--pw);margin-left:var(--pml,0);margin-bottom:calc(var(--pw) * -.75);translate:0 var(--ty,0);aspect-ratio:4/3;background:#b9b9b9}
+.pphoto img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:right top}
+.pphoto.l img{object-position:left top}
+.pphoto.loaded{background:none}
+.pphoto.mob{display:none}
+.pphoto.empty{background:#b7b7b7}
+/* photo credit box: text comes from foto-N.txt next to the page (line 1 Czech, optional line 2 English) */
+.pcap{position:absolute;top:10px;right:10px;white-space:normal;max-width:calc(100% - 20px);z-index:3;background:#fff;color:var(--ink);border:1.5px solid var(--ink);font-size:11px;line-height:1.35;padding:3px 8px;text-align:left}
+.pcap a{color:var(--ink)}
+.pphoto.empty::after{content:attr(data-name);position:absolute;left:10px;bottom:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#555;background:var(--pg);padding:1px 6px}
+.psrc{font-size:11.5px;line-height:1.5}
+.psrc ol{margin:0;padding-left:1.4em;columns:2;column-gap:24px}
+.psrc li{break-inside:avoid}
+@media (max-width:820px){
+  .pubgfx{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 12px}
+  .pubgfx>*{grid-column:1/-1!important;grid-row:auto!important;margin:0!important}
+  /* phone: photos run edge to edge and tuck under the neighbouring boxes */
+  .pubgfx>.pphoto,.pubgfx>.pphoto.l{margin:-44px -12px!important}
+  .pbox{padding:28px 18px 22px}
+  .pphoto{width:auto;translate:none}
+  .pphoto img,.pphoto.l img{object-position:center}
+  .pphoto.mob{display:block}
+  .psrc ol{columns:1}
+}
+@media (max-width:820px){
+  body:not(.ig) .head{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+  body:not(.ig) .head>span:last-child{text-align:right}
+  /* phone: the MEDIA label looks like the media squares below, so the squares read as media */
+  body:not(.ig) .rowhead{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  body:not(.ig) .rowhead .media{grid-column:1 / 3}
+  body:not(.ig) .rowhead .sh{grid-column:2;grid-row:1;text-align:right}
+  .dossier{grid-template-columns:1fr}
+  .pchain b{font-size:min(20px,4.05vw)}
+  .pchain i{font-size:min(12.5px,2.9vw)}
+  /* outlets side by side on phones instead of one per line */
+  .outlets{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 16px}
+  .outlets li{min-width:0;overflow-wrap:anywhere}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dossier{animation:unfold .18s ease-out}
+  @keyframes unfold{from{opacity:.3;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<div class="band"><span><span class="l-cs">STAV K 9. 11. 2026 ○ AKTUALIZACE <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MAPY VLASTNÍKŮ MEDIAGURU</a> A <a href="https://www.nfpk.cz/aktuality/o---kdo-a-proc-vlastni-ceska-media" target="_blank" rel="noopener">INFOGRAFIKY NFPK</a> ○ ZDROJE 2025–2026 ○ STAV K 9. 11. 2026 ○ AKTUALIZACE <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MAPY VLASTNÍKŮ MEDIAGURU</a> A <a href="https://www.nfpk.cz/aktuality/o---kdo-a-proc-vlastni-ceska-media" target="_blank" rel="noopener">INFOGRAFIKY NFPK</a> ○ ZDROJE 2025–2026 ○ STAV K 9. 11. 2026 ○ AKTUALIZACE <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MAPY VLASTNÍKŮ MEDIAGURU</a> A <a href="https://www.nfpk.cz/aktuality/o---kdo-a-proc-vlastni-ceska-media" target="_blank" rel="noopener">INFOGRAFIKY NFPK</a> ○ ZDROJE 2025–2026 ○ </span><span class="l-en" lang="en">STATUS AS OF 9 NOV 2026 ○ UPDATE OF THE <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MEDIAGURU OWNER MAP</a> AND THE <a href="https://www.nfpk.cz/aktuality/o---kdo-a-proc-vlastni-ceska-media" target="_blank" rel="noopener">NFPK INFOGRAPHIC</a> ○ SOURCES 2025–2026 ○ STATUS AS OF 9 NOV 2026 ○ UPDATE OF THE <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MEDIAGURU OWNER MAP</a> AND THE <a href="https://www.nfpk.cz/aktuality/o---kdo-a-proc-vlastni-ceska-media" target="_blank" rel="noopener">NFPK INFOGRAPHIC</a> ○ SOURCES 2025–2026 ○ STATUS AS OF 9 NOV 2026 ○ UPDATE OF THE <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MEDIAGURU OWNER MAP</a> AND THE <a href="https://www.nfpk.cz/aktuality/o---kdo-a-proc-vlastni-ceska-media" target="_blank" rel="noopener">NFPK INFOGRAPHIC</a> ○ SOURCES 2025–2026 ○ </span></span></div>
+<div class="tools">
+  <button type="button" id="langBtn"><span class="l-cs">English</span><span class="l-en" lang="en">Česky</span></button>
+  <button type="button" id="pngExport"><span class="l-cs">PNG export</span><span class="l-en" lang="en">PNG export</span></button>
+</div>
+<div class="wrap" id="frame">
+  <h1 class="vh"><span class="l-cs">Komu patří česká média</span><span class="l-en" lang="en">Who owns Czech media</span></h1>
+  <div class="title web l-cs" id="title" aria-hidden="true"><div class="tgrid" id="tgrid"></div></div>
+  <div class="title igt l-cs" id="titleIg" aria-hidden="true"><div class="tgrid" id="tgridIg"></div></div>
+  <div class="title web l-en" id="titleEn" aria-hidden="true"><div class="tgrid" id="tgridEn"></div></div>
+  <div class="title igt l-en" id="titleIgEn" aria-hidden="true"><div class="tgrid" id="tgridIgEn"></div></div>
+  <div class="legend">
+    <span class="k"><span class="alert" aria-hidden="true">!</span> <span class="l-cs">doložený zásah do obsahu nebo vlastníkem přiznaný zájem na vlivu</span><span class="l-en" lang="en">documented interference in content or an owner’s admitted interest in influence</span></span>
+    <span class="k"><span class="pill"><span class="l-cs">skupina</span><span class="l-en" lang="en">group</span></span> <span class="l-cs">mediální skupina</span><span class="l-en" lang="en">media group</span></span>
+  </div>
+  <div class="head" aria-hidden="true"><span><span class="l-cs">Vlastník</span><span class="l-en" lang="en">Owner</span></span><span><span class="l-cs">Média</span><span class="l-en" lang="en">Media</span></span><span><span class="l-cs">Podíl</span><span class="l-en" lang="en">Stake</span></span></div>
+  <div id="register" class="l-cs"></div>
+  <div id="registerEn" class="l-en" lang="en"></div>
+  <div class="igfoot"><span><span class="l-cs">Zdroje: MUP Praha 2026, ČTK, MediaGuru, ČT24, Seznam Zprávy, Forbes a další. Navazuje na infografiku NFPK.</span><span class="l-en" lang="en">Sources: MUP Prague 2026, ČTK, MediaGuru, ČT24, Seznam Zprávy, Forbes and others. Builds on the NFPK infographic.</span></span></div>
+  <div class="foot">
+    <section>
+      <h2><span class="l-cs">Bývalí vlastníci</span><span class="l-en" lang="en">Former owners</span></h2>
+      <div class="former">
+        <div>Andrej Babiš</div><div>Mafra, Londa → Kaprain (2/2024). <span class="l-cs">Od 12/2025 premiér.</span><span class="l-en" lang="en">Prime minister since 12/2025.</span></div>
+        <div>František Savov</div><div>Mladá fronta (Euro) → <span class="l-cs">konkurz</span><span class="l-en" lang="en">insolvency</span></div>
+        <div>Jaromír Soukup, CEFC</div><div>Empresa, TV Barrandov → Jan Čermák (2024)</div>
+        <div>Ivo Valenta</div><div>Parlamentní listy → Španěl <span class="l-cs">a</span><span class="l-en" lang="en">and</span> Pavlíček (6/2023)</div>
+        <div>Zdeněk Porybný</div><div>Právo, Novinky → Seznam.cz</div>
+        <div>Time Warner</div><div>TV Nova → PPF (10/2020)</div>
+      </div>
+    </section>
+    <section>
+      <h2><span class="l-cs">Metodika a zdroje</span><span class="l-en" lang="en">Method and sources</span></h2>
+      <p class="l-cs">Body vycházejí z veřejně dostupných článků a výročních zpráv z let 2023–2026; zdroj je uveden u každého bodu. Kritické body popisují doložená fakta a možné střety zájmů, ne obvinění.</p>
+      <p class="l-en" lang="en">The points are based on publicly available articles and annual reports from 2023–2026; the source is given with each point. Critical points describe documented facts and possible conflicts of interest, not accusations. Sources are mostly in Czech.</p>
+      <p class="l-cs">Souhrnné zdroje: <a href="https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf" target="_blank" rel="noopener">MUP Praha, duben 2026</a> · <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MediaGuru, mapa vlastníků 2024</a>. Navazuje na infografiku Nadačního fondu proti korupci (2017–2018).</p>
+      <p class="l-en" lang="en">Overview sources: <a href="https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf" target="_blank" rel="noopener">MUP Prague, April 2026</a> · <a href="https://www.mediaguru.cz/aktualizovana-mapa-vlastniku-ceskych-medii-2024" target="_blank" rel="noopener">MediaGuru, owner map 2024</a>. Builds on the infographic by the Endowment Fund Against Corruption (NFPK, 2017–2018).</p>
+    </section>
+  </div>
+</div>
+
+<script>
+const S = (t,u) => `<a class="src" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const groupsCs = [
+ {name:"Veřejná služba", owners:[
+  {who:"Veřejnoprávní média", ini:"ČR", alert:false, pub:true, share:"veřejné", hold:"veřejná kontrola přes rady ČT, ČRo a ČTK", biz:"ČT a ČRo: poplatky; ČTK: prodej služeb",
+   profile:"https://www.mediaguru.cz/vlada-schvalila-zruseni-poplatku-pro-ct-a-cro-z-rozpoctu-jim-da-o-1-4-mld-mene",
+   media:[["Česká televize",2,"https://www.ceskatelevize.cz",""],["Český rozhlas",2,"https://www.rozhlas.cz",""],["ČTK",2,"https://www.ceskenoviny.cz",""]],
+   points:[
+    `<strong>Konec poplatků.</strong> Vláda 15. 6. 2026 schválila financování ze státního rozpočtu, o 1,4 mld. Kč méně; Sněmovna zákon poslala do 2. čtení, to má být kolem 15. 1. 2027. ${S("ČTK","https://www.ceskenoviny.cz/zpravy/2896300")}`,
+    `<strong>Spor o nezávislost.</strong> Opozice, Senát a zaměstnanci varují, že rozpočet dá vládě páku na obsah; sloučení ČT a ČRo se nechystá. ${S("ČTK","https://www.ceskenoviny.cz/index_view.php?id=2842077")}`,
+    `<strong>Kdo je řídí.</strong> Ředitele volí rady, rady volí parlament; koalice chce kontrolu NKÚ. ${S("ČTK","https://www.ceskenoviny.cz/zpravy/2815795")}`]}
+ ]},
+ {name:"Mafra a Londa", owners:[
+  {who:"Karel Pražák", ini:"KP", alert:false, share:"50 %", hold:"Kaprain", biz:"chemie, developerské projekty, sport (HC Sparta, FK Pardubice)",
+   profile:"https://forbes.cz/lists/nc25/karel-prazak/",
+   media:[["MF Dnes",0,"https://www.idnes.cz","celostátní deník"],["iDNES.cz",0,"https://www.idnes.cz","zpravodajský web"],["Lidovky.cz",0,"https://www.lidovky.cz","tištěné LN skončily 8/2024"],["Metro",0,"https://www.metro.cz","bezplatný deník"],["Rádio Impuls",0,"https://www.impuls.cz","Londa"]],
+   points:[
+    `<strong>Koupil Mafru od Babiše.</strong> Kaprain převzal Mafru a Londu od Agrofertu k 1. 2. 2024, spolu s chemičkou Synthesia. ${S("ČT24","https://ct24.ceskatelevize.cz/clanek/ekonomika/mafru-a-synthesii-koupila-od-agrofertu-skupina-kaprain-podnikatele-prazaka-2490")}`,
+    `<strong>Vyrostl v PPF, dnes je s ní ve sporu.</strong> Byl krizovým manažerem Petra Kellnera; nákup financoval úvěr od Penty, majitele konkurenčního VLM. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-skupina-kaprain-miliardare-prazaka-se-chce-zbavit-uveru-od-penty-277130")}`,
+    `<strong>Byznys, o kterém Mafra píše.</strong> Chemie (Spolchemie, Synthesia), pražský development a sport; široká síť vazeb od PPF po spornější podnikatele. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-po-mafre-saha-karel-prazak-partak-miliardaru-i-postav-s-problemy-236105")}`]},
+  {who:"Pavel Tykač", ini:"PT", alert:false, share:"50 %", hold:"Tymeprax → Temaen Foundation", biz:"uhlí a energetika (Sev.en), SK Slavia Praha",
+   profile:"https://en.wikipedia.org/wiki/Pavel_Tyka%C4%8D",
+   media:[["MF Dnes",0,"https://www.idnes.cz","od 29. 5. 2026"],["iDNES.cz",0,"https://www.idnes.cz",""],["Lidovky.cz",0,"https://www.lidovky.cz",""],["Metro",0,"https://www.metro.cz",""],["Rádio Impuls",0,"https://www.impuls.cz",""]],
+   points:[
+    `<strong>Uhlobaron v médiích.</strong> Sev.en vlastní lomy na Mostecku a elektrárny Počerady a Chvaletice. Jejich uzavření ohlásila na přelom 2026/2027, teď slibuje provoz nejméně do 31. 3. 2027. ${S("ČTK","https://www.ceskenoviny.cz/zpravy/2890397")}`,
+    `<strong>Minulost Motoinvestu.</strong> Kvůli tunelu v CS fondech čelil v letech 2006–2008 obvinění; stíhání bylo zastaveno, odsouzeni byli jiní. Podíl na tunelu odmítá. ${S("E15","https://www.e15.cz/domaci/stihani-tykace-kvuli-cs-fondum-je-zastaveno-svedci-odmitli-vypovidat-1258334")}`,
+    `<strong>Rodina a Slavia ve vedení.</strong> Do dozorčí rady Mafry usedla jeho dcera, do představenstva člen vedení Slavie. ${S("MediaGuru","https://www.mediaguru.cz/tykac-oficialne-prebira-podil-v-mafre-dcera-usedne-v-dozorci-rade")}`]}
+ ]},
+ {name:"Czech Media Invest", owners:[
+  {who:"Daniel Křetínský", ini:"DK", alert:true, share:"50 %", hold:"Czech Media Invest", biz:"energetika (EPH), AC Sparta, podíl ve West Hamu, Francie (Editis, Elle)",
+   profile:"https://en.wikipedia.org/wiki/Daniel_K%C5%99et%C3%ADnsk%C3%BD",
+   media:[["Blesk",1,"https://www.blesk.cz","nejprodávanější deník"],["Aha!",1,"https://www.ahaonline.cz",""],["Sport",1,"https://isport.blesk.cz","píše i o Spartě"],["E15",1,"https://www.e15.cz","ekonomický deník"],["Reflex",1,"https://www.reflex.cz",""],["Evropa 2",1,"https://www.evropa2.cz","Active Radio"],["Frekvence 1",1,"https://www.frekvence1.cz","Active Radio"],["Heyfomo.cz",1,"https://www.heyfomo.cz","web pro generaci Z"]],
+   points:[
+    `<strong>Energetik s nejsilnějším bulvárem.</strong> Většinový vlastník EPH (70+ firem v 9 zemích), Sparty a podílu ve West Hamu. ${S("MUP 2026","https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf")}`,
+    `<strong>Doložený střet zájmů.</strong> Blesk v roce 2023 ostře kritizoval státní nákup NET4GAS a neuvedl, že o firmu stálo i EPH; upozornil na to CZ IPI. EPH zásahy odmítá. ${S("MediaGuru","https://www.mediaguru.cz/cz-ipi-pise-danielu-kretinskemu-kvuli-stretu-zajmu")}`,
+    `<strong>Média nejsou hlavní byznys.</strong> Většina tržeb CMI je ze zahraničí; v roce 2022 skončila CMI ve ztrátě 1,3 mld. Kč. ${S("MediaGuru","https://www.mediaguru.cz/obrat-czech-media-invest-tvori-vetsinove-zahranicni-media")}`]},
+  {who:"Patrik Tkáč", ini:"PT", alert:true, share:"40 %", hold:"J&T Capital Partners", biz:"finanční skupina J&T, 44 % EPH, 44 % AC Sparta",
+   profile:"https://www.cncenter.cz/en/about",
+   media:[["Blesk",1,"https://www.blesk.cz",""],["Aha!",1,"https://www.ahaonline.cz",""],["Sport",1,"https://isport.blesk.cz",""],["E15",1,"https://www.e15.cz",""],["Reflex",1,"https://www.reflex.cz",""],["Evropa 2",1,"https://www.evropa2.cz",""],["Frekvence 1",1,"https://www.frekvence1.cz",""],["Heyfomo.cz",1,"https://www.heyfomo.cz",""]],
+   points:[
+    `<strong>Spoluzakladatel J&amp;T.</strong> Skupinu založil v roce 1994; podle Slovak Spectator měl snazší přístup ke kapitálu, protože jeho otec vedl státní banku IRB. ${S("Slovak Spectator","https://spectator.sme.sk/business/c/jt-from-broker-to-banker")}`,
+    `<strong>Tichý spolumajitel.</strong> Podíl drží přes holding J&amp;T Capital Partners; veřejně o médiích téměř nevystupuje. ${S("MediaGuru","https://www.mediaguru.cz/tkacuv-holding-j-t-capital-partners-prevezme-jeho-podil-v-cmi")}`,
+    `<strong>Stejné zájmy jako Křetínský.</strong> Jeho struktura vlastní 44 % EPH a J&amp;T drží 44 % Sparty. ${S("J&T","https://www.jtfg.com/en/press-releases/j3idlwdbgf-patrik-tkac-co-founder-of-j-t-finance-group-se-consolidates-joint-investments-with-daniel-kretinsky-into-j-t-capital-partners")}`]}
+ ]},
+ {name:"Penta / Vltava Labe Media", owners:[
+  {who:"Marek Dospiva", ini:"MD", alert:true, share:"přibližně 44 %", hold:"Penta Investments", biz:"lékárny Dr. Max, Penta Hospitals, Fortuna, development, Penta Bank",
+   profile:"https://forbes.cz/lists/cesti-dolarovi-miliardari-2024/marek-dospiva/",
+   media:[["Deník",2,"https://www.denik.cz","regionální deníky"],["Deník.cz",2,"https://www.denik.cz",""],["Květy",2,"https://www.kvety.cz",""],["Vlasta",2,"",""],["Story",2,"",""],["PNS",2,"","distribuce tisku"]],
+   points:[
+    `<strong>Média jako „atomový kufřík“.</strong> Před nákupem Deníku řekl, že vlastnictví médií Pentu chrání před „iracionálním napadáním“. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2015/04/hn-dospiva-potvrdil-zajem-o-media-v-cesku")}`,
+    `<strong>Zdravotnictví, sázky, stavby.</strong> Dr. Max, nemocnice, Fortuna a development závisí na regulaci a povoleních, o kterých regionální Deníky píšou. ${S("Forbes","https://forbes.cz/lists/cesti-dolarovi-miliardari-2024/marek-dospiva/")}`,
+    `<strong>Žaloby na konkurenci.</strong> Na Slovensku Penta po vstupu do médií žalovala konkurenční redakce včetně Denníku N. ${S("MediaGuru","https://www.mediaguru.cz/penta-po-vstupu-do-medii-podala-zaloby-na-konkurenci")}`]},
+  {who:"Jaroslav Haščák", ini:"JH", alert:true, share:"přibližně 44 %", hold:"Penta Investments (svěřenský fond manželky a synů)", biz:"spoluzakladatel Penty, od 10/2024 znovu ve vedení",
+   profile:"https://en.wikipedia.org/wiki/Jaroslav_Ha%C5%A1%C4%8D%C3%A1k",
+   media:[["Deník",2,"https://www.denik.cz",""],["Deník.cz",2,"https://www.denik.cz",""],["Květy",2,"https://www.kvety.cz",""],["Vlasta",2,"",""],["Story",2,"",""]],
+   points:[
+    `<strong>Postava kauzy Gorila.</strong> Spis popisuje jeho schůzky s politiky v letech 2005–2006; Penta podezření z úplatků popírá a pravost záznamů nikdo nepotvrdil. ${S("E15","https://www.e15.cz/zahranicni/slovenska-prokuratura-zrusila-stihani-spoluzakladatele-penty-hascaka-v-kauze-gorila-1418460")}`,
+    `<strong>Obvinění bez odsouzení.</strong> Obviněn v letech 2020 a 2022, měsíc ve vazbě; obě stíhání zrušena, stát se mu omluvil. ${S("Penta","https://www.pentainvestments.com/en/jaroslav-hascak-returns-to-pentas-top-management/")}`,
+    `<strong>Podíl na rodině, moc u něj.</strong> Podíl převedl do svěřenského fondu pro manželku a syny, od října 2024 je ale zpět v nejvyšším vedení. ${S("ČT24","https://ct24.ceskatelevize.cz/clanek/ekonomika/penta-meni-vlastnickou-strukturu-hascak-prevadi-podil-na-rodinu-33781")}`]}
+ ]},
+ {name:"Economia", owners:[
+  {who:"Zdeněk Bakala", ini:"ZB", alert:false, share:"100 %", hold:"Economia", biz:"reality, dříve OKD; financuje Knihovnu Václava Havla",
+   profile:"https://en.wikipedia.org/wiki/Zden%C4%9Bk_Bakala",
+   media:[["Hospodářské noviny",3,"https://hn.cz","deník a HN.cz"],["Aktuálně.cz",3,"https://www.aktualne.cz",""],["Ekonom",3,"https://ekonom.cz","týdeník"],["Centrum.cz",3,"https://www.centrum.cz",""]],
+   points:[
+    `<strong>Jmění z OKD.</strong> Slíbil prodat 44 tisíc hornických bytů nájemníkům, místo toho je prodal investorovi; soud uznal, že slib nebyl závazný. OKD skončila v roce 2016 v insolvenci. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/soud-rozhodl-bakaluv-slib-prodat-byty-najemnikum-nemel-pravni-vahu-116350")}`,
+    `<strong>Dotovaná média.</strong> Economii roky dotoval jako „srdeční záležitost“; v roce 2025 obrat 570 mil. Kč, ztráta necelé 3 mil. Kč. ${S("Echo24","https://echo24.cz/a/SRmJ6/bakala-dotuje-ztratovou-economii-desitkami-milionu-je-to-srdecni-zalezitost-rika")}`,
+    `<strong>Pojistka nezávislosti.</strong> Na jeho podnět vznikla Rada pro redakční nezávislost (2019), jiné soukromé médium ji nemá. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2019/09/economia-ustavila-radu-pro-redakcni-nezavislost/")}`]}
+ ]},
+ {name:"Seznam.cz", owners:[
+  {who:"Ivo Lukačovič", ini:"IL", alert:false, share:"100 %", hold:"Seznam.cz (holding na Kypru)", biz:"vyhledávač, Mapy.cz, Sreality, reklama",
+   profile:"https://en.wikipedia.org/wiki/Ivo_Luka%C4%8Dovi%C4%8D",
+   media:[["Seznam Zprávy",4,"https://www.seznamzpravy.cz",""],["Novinky.cz",4,"https://www.novinky.cz",""],["Právo",4,"","97,56 % vydavatele Borgis"],["Televize Seznam",4,"",""],["Reportér",4,"https://reportermagazin.cz","třetinový podíl"]],
+   points:[
+    `<strong>Brána ke zprávám v jedněch rukou.</strong> Dva nejsilnější zpravodajské weby, deník a TV, k tomu titulní strana a vyhledávač, které určují, co lidé uvidí. ${S("MUP 2026","https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf")}`,
+    `<strong>Spor s premiérem.</strong> Babiš tvrdí, že Seznam nezaplatil asi 900 mil. Kč daně z dividend, a útočí na jeho novináře; Seznam to popírá a v březnu 2026 Babiše zažaloval. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-seznam-cz-podal-kvuli-silicim-utokum-na-firmu-zalobu-na-premiera-babise-300397")}`,
+    `<strong>Vyhraněné postoje.</strong> Ze svého poslal na pomoc Ukrajině 100 mil. Kč v roce 2022 a dalších 100 mil. Kč v roce 2025, mj. na obranu. Redakce tvrdí, že do obsahu nezasahuje. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-majitel-seznamu-posle-na-ukrajinu-dalsich-100-milionu-196821")} ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-puvodne-anonymni-dar-na-pomoc-ukrajine-je-od-majitele-seznamu-ivo-lukacovice-294344")}`]}
+ ]},
+ {name:"PPF / CME", owners:[
+  {who:"Renáta Kellnerová", ini:"RK", alert:true, share:"100 %", hold:"PPF Group (se dcerami Annou, Larou a Marií Isabellou)", biz:"telekomunikace (O2), Škoda Transportation, finance, reality",
+   profile:"https://www.ppf.eu/en/press-release/renata-kellnerova-and-her-daughters-raise-their-ppf-group-shareholding-to-100",
+   media:[["TV Nova",0,"https://tn.nova.cz","nejsledovanější komerční TV"],["Oneplay",0,"https://www.oneplay.cz","Voyo + O2 TV"],["Nova Sport",0,"",""],["Markíza",0,"","Slovensko"]],
+   points:[
+    `<strong>Televize i síť v jednom.</strong> Nova a operátor O2 patří stejné skupině, která kontroluje obsah i cestu k divákovi. ${S("CzechCrunch","https://cc.cz/desitky-miliard-v-kapse-a-konec-v-ppf-renata-kellnerova-s-dcerami-koupily-podil-petra-kellnera-juniora/")}`,
+    `<strong>Kauza Markíza.</strong> Moderátor Kovačič byl v roce 2024 propuštěn poté, co v přímém přenosu mluvil o pokusech o cenzuru; další novináři odcházeli i v roce 2025. PPF zásahy popírá. ${S("ČT24","https://ct24.ceskatelevize.cz/clanek/svet/po-nastupu-ceskeho-vedeni-dochazelo-k-sikane-tvrdi-koncici-reporterka-markizy-361785")}`,
+    `<strong>Dědictví Ruska a Číny.</strong> Home Credit přes PR agenturu skrytě sponzoroval projekt vstřícný k Číně; od roku 2022 skupina z Ruska i většiny Asie odešla. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/komentar-nemile-zaskoceny-kellner-proti-ppf-se-obraci-jeji-vlastni-lobbing-84713")}`]}
+ ]},
+ {name:"FTV Prima", owners:[
+  {who:"Ivan Zach", ini:"IZ", alert:true, share:"99 %", hold:"GES Group", biz:"vzduchotechnika ZVVZ, Koh-i-noor Mladá Vožice, reality, zemědělství",
+   profile:"https://forbes.cz/lists/nc26/ivan-zach/",
+   media:[["Prima",1,"https://www.iprima.cz","13 TV stanic"],["CNN Prima News",1,"https://cnn.iprima.cz","licence CNN"]],
+   points:[
+    `<strong>Neviditelný majitel.</strong> Rozhovory nedává, Forbes ho popisuje jako magnáta, který se vyhýbá médiím. ${S("Forbes","https://forbes.cz/lists/nc25/ivan-zach/")}`,
+    `<strong>Sporné zpravodajství 2015.</strong> Nahrávka zveřejněná HlídacímPsem ukazovala pokyn k protiuprchlickému postoji; RRTV našla sporné momenty, řízení nezahájila. ${S("E15","https://www.e15.cz/byznys/ostatni/medialni-obchod-roku-miliardar-zach-ovladl-televizi-prima-1328046")}`,
+    `<strong>Průmysl a nově zemědělství.</strong> GES hospodaří asi na 12 000 ha, koupila mj. Agro Střed a ZS Dublovice (téměř 3 000 ha); dotace jsou téma, o kterém Prima informuje. ${S("Forbes","https://forbes.cz/lists/nc26/ivan-zach/")}`]}
+ ]},
+ {name:"Empresa Media", owners:[
+  {who:"Jan Čermák", ini:"JČ", alert:false, share:"100 %", hold:"S-24 holding", biz:"obchod s pohledávkami, nemovitosti, hotely",
+   profile:"https://www.newstream.cz/stitek/jan-cermak", konkurz:true,
+   media:[["Týden",3,"","týdeník"],["Sedmička",3,"",""],["TV Barrandov",3,"","studio v konkurzu od 4/2026, kanál vysílá dál přes S-24 akvizice II"]],
+   points:[
+    `<strong>Obchodník s dluhy.</strong> Empresu převzal přes Soukupovy dluhy; televizi chtěl „vyčistit a prodat“, firmy kupuje hlavně kvůli pozemkům. ${S("Newstream","https://www.newstream.cz/reality/televizi-barrandov-vycistime-pripravime-a-nasledne-prodame-rika-jan-cermak")}`,
+    `<strong>Konec provozu.</strong> Reorganizace selhala, soud v květnu 2026 ukončil provoz firmy a správce chystá prodej ochranných známek, domén a archivu. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-soud-ukoncil-provoz-firmy-barrandov-televizni-studio-podle-nej-neni-udrzitelny-307218")} ${S("MediaGuru","https://www.mediaguru.cz/provozovatel-skupiny-barrandov-pripravuje-zpenezeni-majetku")}`,
+    `<strong>Sporné vazby.</strong> V roce 2025 řešil exekuci kvůli dluhu asi 1 mil. eur ruskému podnikateli; spor urovnal. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-majitel-tv-barrandov-urovnal-spory-s-rusy-kvuli-dluhu-z-marianskych-lazni-282736")}`]}
+ ]},
+ {name:"Naše Média + SPM Media", owners:[
+  {who:"Marek Španěl", ini:"MŠ", alert:false, share:"spoluvlastník", hold:"Naše Média (přes 70 % PL se S. Pavlíčkem), SPM Media", biz:"herní studio Bohemia Interactive (Arma, DayZ)",
+   profile:"https://forbes.cz/lists/nc25/marek-spanel/",
+   media:[["Parlamentní listy",4,"https://www.parlamentnilisty.cz","rating NFNZ B–"],["Echo24",4,"https://echo24.cz",""],["Týdeník Echo",4,"",""],["Hrot",4,"",""],["Radio Prostor",4,"",""]],
+   points:[
+    `<strong>Konzervativní mediální dům.</strong> Od roku 2022 skoupil Echo, Hrot a rádio a postavil skupinu s pravicově konzervativním profilem. ${S("CzechCrunch","https://cc.cz/sef-bohemia-interactive-marek-spanel-se-pousti-do-noveho-dobrodruzstvi-kupuje-vydavatelstvi-echo-media/")}`,
+    `<strong>Kupec sporného webu.</strong> Parlamentní listy čelí kritice za proruské narativy a dezinformace; nákup zdůvodnil pluralitou názorů. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-parlamentni-listy-maji-nove-majitele-pluralita-nazoru-je-dulezita-rikaji-232117")}`,
+    `<strong>Kritik „boje s dezinformacemi“.</strong> Tvrdí, že ho ovládla hrstka soukromníků s vlastními zájmy. ${S("Forbes","https://forbes.cz/mazat-silene-nazory-neni-reseni-jak-miliardar-spanel-uvazuje-o-svych-mediich/")}`]},
+  {who:"Slavomír Pavlíček", ini:"SP", alert:false, share:"spoluvlastník", hold:"Naše Média (se M. Španělem), SPM Media", biz:"Bohemia Interactive, reality (palác Křižík), zemědělství",
+   profile:"https://www.mediaguru.cz/slavomir-pavlicek",
+   media:[["Parlamentní listy",4,"https://www.parlamentnilisty.cz",""],["Echo24",4,"https://echo24.cz",""],["Týdeník Echo",4,"",""],["Hrot",4,"",""],["Radio Prostor",4,"",""]],
+   points:[
+    `<strong>Finanční polovina dvojice.</strong> Spoluzakladatel Bohemia Interactive, ve skupině SPM řídí finance. ${S("Forbes","https://forbes.cz/mazat-silene-nazory-neni-reseni-jak-miliardar-spanel-uvazuje-o-svych-mediich/")}`,
+    `<strong>Politické sympatie.</strong> Podle přehledu MUP dříve podporoval politiky SPD a Svobodných. ${S("MUP 2026","https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf")}`,
+    `<strong>Média jako menší část byznysu.</strong> SPM investuje do nemovitostí, zemědělství a e-shopů. ${S("MediaGuru","https://www.mediaguru.cz/slavomir-pavlicek")}`]}
+ ]},
+ {name:"Menší a nezávislá média", owners:[
+  {who:"Nadace Independent Press", ini:"IP", alert:false, share:"57 % / 25 %", hold:"N media (56,6 %), Respekt Media (25 %)", biz:"dárci: M. Hájek (Livesport), M. Vohánka (Eurowag), L. Winkler (RSJ)",
+   profile:"https://www.mediaguru.cz/denik-n-zvysil-trzby-na-temer-96-milionu-kc-zisk-prekrocil-ctyri-miliony",
+   media:[["Deník N",2,"https://denikn.cz","zisk 4,4 mil. Kč (2025)"],["Respekt",2,"https://www.respekt.cz","dalších 75 %: Denník N SK, Aegis, redaktoři"]],
+   points:[
+    `<strong>Dva liberální tituly.</strong> Respekt vlastní po čtvrtinách nadace, slovenský Denník N, Aegis Holding a asi 30 redaktorů. ${S("MediaGuru","https://www.mediaguru.cz/economia-prodava-respekt-novym-vlastnikem-je-respekt-media")}`,
+    `<strong>Podnikatelé za nadací.</strong> Zakladatelé se v roce 2021 vzdali osobních podílů ve prospěch nadace. ${S("MediaGuru","https://www.mediaguru.cz/zakladatele-deniku-n-vlozili-sve-podily-do-nadace")}`,
+    `<strong>Na předplatném.</strong> Deník N měl v roce 2025 tržby téměř 96 mil. Kč a zisk přes 4 mil. Kč. ${S("MediaGuru","https://www.mediaguru.cz/denik-n-zvysil-trzby-na-temer-96-milionu-kc-zisk-prekrocil-ctyri-miliony")}`]},
+  {who:"Drtinová, Veselovský a spol.", ini:"DV", alert:false, share:"100 %", hold:"DVTV", biz:"D. Drtinová, M. Veselovský, J. Rozkošný, J. Ouředník",
+   profile:"https://www.mediaguru.cz/dvtv-jde-na-slovensko-pobocku-zalozil-byvaly-moderator-rtvs",
+   media:[["DVTV",0,"https://dvtv.cz","předplatné"]],
+   points:[
+    `<strong>Novináři jako majitelé.</strong> DVTV vlastní její tváře a manažeři, financuje se z předplatného. ${S("MediaGuru","https://www.mediaguru.cz/konec-dvtv-extra-v-bezplatnem-dvb-t2-vysilani")}`,
+    `<strong>Konec v pozemním vysílání.</strong> Kanál DVTV Extra skončil v DVB-T2 ke konci roku 2025. ${S("MediaGuru","https://www.mediaguru.cz/konec-dvtv-extra-v-bezplatnem-dvb-t2-vysilani")}`,
+    `<strong>Dříve s Economií.</strong> Od roku 2014 spolupracovala s Aktuálně.cz, dnes má vlastní web i slovenskou pobočku. ${S("MediaGuru","https://www.mediaguru.cz/dvtv-jde-na-slovensko-pobocku-zalozil-byvaly-moderator-rtvs")}`]},
+  {who:"Robert Čásenský", ini:"RČ", alert:false, share:"většina", hold:"Reportér magazín (Seznam.cz 1/3)", biz:"od 1/2025 šéfredaktor Seznam Zpráv",
+   profile:"https://www.seznamzpravy.cz/clanek/redakce-novym-sefredaktorem-seznam-zprav-je-robert-casensky-267271",
+   media:[["Reportér",3,"https://reportermagazin.cz","měsíčník a web"]],
+   points:[
+    `<strong>Majitel i šéfredaktor jinde.</strong> Reportér založil v roce 2014; od ledna 2025 vede Seznam Zprávy. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/redakce-novym-sefredaktorem-seznam-zprav-je-robert-casensky-267271")}`,
+    `<strong>Seznam jako spolumajitel.</strong> Seznam.cz koupil třetinu vydavatelství. ${S("MediaGuru","https://www.mediaguru.cz/robert-casensky-povede-seznam-zpravy-seznam-vstupuje-do-magazinu-reporter")}`,
+    `<strong>Nadační fond Reportér.</strong> Podporuje kvalitní žurnalistiku, např. reportážní cesty a náročné investigativní projekty. ${S("MediaGuru","https://www.mediaguru.cz/nadacni-fond-zacal-sbirat-na-novy-magazin-reporter")}`]},
+  {who:"Ústav nezávislé žurnalistiky", ini:"ÚNŽ", alert:false, share:"100 %", hold:"zapsaný ústav", biz:"dary, granty, crowdfunding",
+   profile:"https://hlidacipes.org/o-nas-2/english-summary/",
+   media:[["HlídacíPes.org",0,"https://hlidacipes.org","investigativa"]],
+   points:[
+    `<strong>Neziskový provozovatel.</strong> Vede ho Ondřej Neumann, financuje se z darů a grantů. ${S("Výroční zpráva","https://hlidacipes.org/src/uploads/2025/08/Vyrocni-zprava-2024-def-1.pdf")}`,
+    `<strong>Propojení s Economií.</strong> V ústavu působí Lenka Černá, generální ředitelka Bakalovy Economie. ${S("Forbes","https://forbes.cz/lists/zeny26/lenka-cerna/")}`,
+    `<strong>Start z průmyslových peněz.</strong> Rozjezd podpořil Nadační fond českých průmyslníků, později Pavel Baudiš. ${S("MediaGuru","https://www.mediaguru.cz/baudis-podporil-web-hlidacipes-org-ten-organizuje-sbirku")}`]},
+  {who:"Sabina Slonková", ini:"SS", alert:false, share:"100 %", hold:"Dead Line Media", biz:"novinářka, šéfredaktorka Neovlivní.cz",
+   profile:"https://www.podnikatel.cz/rejstrik/dead-line-media-s-r-o-03664317/",
+   media:[["Neovlivní.cz",1,"https://neovlivni.cz","šéfredaktorka Sabina Slonková"]],
+   points:[
+    `<strong>Jediná vlastnice od roku 2016.</strong> Podle obchodního rejstříku drží 100 % firmy Dead Line Media od 19. 10. 2016 a je také její jednatelkou. ${S("Obchodní rejstřík","https://www.podnikatel.cz/rejstrik/dead-line-media-s-r-o-03664317/")}`,
+    `<strong>Převzala firmu od Ungera.</strong> Dead Line Media založil v roce 2015 Jakub Unger; v létě 2016 ho Slonková nahradila v čele firmy, Unger odešel budovat Seznam Zprávy. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2016/08/jednatelem-deadlinemedia-je-sabina-slonkova")}`,
+    `<strong>Vlastnice je zároveň šéfredaktorka.</strong> Web tedy nemá vlastníka mimo redakci. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2015/03/slonkova-spustila-novy-web-neovlivni-cz")}`]}
+ ]}
+];
+const groupsEn = [
+ {name:"Veřejná služba", owners:[
+  {who:"Public service media", ini:"ČR", alert:false, pub:true, share:"public", hold:"public oversight through the ČT, ČRo and ČTK councils", biz:"ČT and ČRo: licence fees; ČTK: sale of services",
+   profile:"https://www.mediaguru.cz/vlada-schvalila-zruseni-poplatku-pro-ct-a-cro-z-rozpoctu-jim-da-o-1-4-mld-mene",
+   media:[["Česká televize",2,"https://www.ceskatelevize.cz","Czech Television"],["Český rozhlas",2,"https://www.rozhlas.cz","Czech Radio"],["ČTK",2,"https://www.ceskenoviny.cz","Czech News Agency"]],
+   points:[
+    `<strong>The end of licence fees.</strong> On 15 June 2026 the government approved funding from the state budget, CZK 1.4 bn less; the Chamber sent the bill to second reading, expected around 15 Jan 2027. ${S("ČTK","https://www.ceskenoviny.cz/zpravy/2896300")}`,
+    `<strong>A fight over independence.</strong> The opposition, the Senate and staff warn that budget funding gives the government leverage over content; a merger of ČT and ČRo is not planned. ${S("ČTK","https://www.ceskenoviny.cz/index_view.php?id=2842077")}`,
+    `<strong>Who runs them.</strong> Directors are elected by councils, the councils by parliament; the coalition wants oversight by the Supreme Audit Office. ${S("ČTK","https://www.ceskenoviny.cz/zpravy/2815795")}`]}
+ ]},
+ {name:"Mafra a Londa", owners:[
+  {who:"Karel Pražák", ini:"KP", alert:false, share:"50%", hold:"Kaprain", biz:"chemicals, real-estate development, sport (HC Sparta, FK Pardubice)",
+   profile:"https://forbes.cz/lists/nc25/karel-prazak/",
+   media:[["MF Dnes",0,"https://www.idnes.cz","national daily"],["iDNES.cz",0,"https://www.idnes.cz","news site"],["Lidovky.cz",0,"https://www.lidovky.cz","print Lidové noviny ended 8/2024"],["Metro",0,"https://www.metro.cz","free daily"],["Rádio Impuls",0,"https://www.impuls.cz","Londa"]],
+   points:[
+    `<strong>Bought Mafra from Babiš.</strong> Kaprain took over Mafra and Londa from Agrofert on 1 Feb 2024, together with the chemical company Synthesia. ${S("ČT24","https://ct24.ceskatelevize.cz/clanek/ekonomika/mafru-a-synthesii-koupila-od-agrofertu-skupina-kaprain-podnikatele-prazaka-2490")}`,
+    `<strong>Made his name at PPF, now in dispute with it.</strong> He was Petr Kellner's crisis manager; the purchase was financed by a loan from Penta, owner of rival VLM. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-skupina-kaprain-miliardare-prazaka-se-chce-zbavit-uveru-od-penty-277130")}`,
+    `<strong>Businesses Mafra reports on.</strong> Chemicals (Spolchemie, Synthesia), Prague development and sport; a wide network of ties from PPF to more controversial businessmen. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-po-mafre-saha-karel-prazak-partak-miliardaru-i-postav-s-problemy-236105")}`]},
+  {who:"Pavel Tykač", ini:"PT", alert:false, share:"50%", hold:"Tymeprax → Temaen Foundation", biz:"coal and energy (Sev.en), SK Slavia Praha",
+   profile:"https://en.wikipedia.org/wiki/Pavel_Tyka%C4%8D",
+   media:[["MF Dnes",0,"https://www.idnes.cz","since 29 May 2026"],["iDNES.cz",0,"https://www.idnes.cz",""],["Lidovky.cz",0,"https://www.lidovky.cz",""],["Metro",0,"https://www.metro.cz",""],["Rádio Impuls",0,"https://www.impuls.cz",""]],
+   points:[
+    `<strong>A coal baron in the media.</strong> Sev.en owns mines in the Most region and the Počerady and Chvaletice power plants. It announced their closure for around the turn of 2026/2027 and now says they will run until at least 31 Mar 2027. ${S("ČTK","https://www.ceskenoviny.cz/zpravy/2890397")}`,
+    `<strong>The Motoinvest past.</strong> He faced charges in 2006–2008 over the asset stripping of CS fondy; the prosecution was dropped and others were convicted. He denies any part in it. ${S("E15","https://www.e15.cz/domaci/stihani-tykace-kvuli-cs-fondum-je-zastaveno-svedci-odmitli-vypovidat-1258334")}`,
+    `<strong>Family and Slavia on the boards.</strong> His daughter joined Mafra's supervisory board and a Slavia executive joined the management board. ${S("MediaGuru","https://www.mediaguru.cz/tykac-oficialne-prebira-podil-v-mafre-dcera-usedne-v-dozorci-rade")}`]}
+ ]},
+ {name:"Czech Media Invest", owners:[
+  {who:"Daniel Křetínský", ini:"DK", alert:true, share:"50%", hold:"Czech Media Invest", biz:"energy (EPH), AC Sparta, stake in West Ham, France (Editis, Elle)",
+   profile:"https://en.wikipedia.org/wiki/Daniel_K%C5%99et%C3%ADnsk%C3%BD",
+   media:[["Blesk",1,"https://www.blesk.cz","best-selling daily"],["Aha!",1,"https://www.ahaonline.cz",""],["Sport",1,"https://isport.blesk.cz","also covers Sparta"],["E15",1,"https://www.e15.cz","business daily"],["Reflex",1,"https://www.reflex.cz",""],["Evropa 2",1,"https://www.evropa2.cz","Active Radio"],["Frekvence 1",1,"https://www.frekvence1.cz","Active Radio"],["Heyfomo.cz",1,"https://www.heyfomo.cz","site for Gen Z"]],
+   points:[
+    `<strong>An energy magnate with the biggest tabloid.</strong> Majority owner of EPH (70+ companies in 9 countries), Sparta and a stake in West Ham. ${S("MUP 2026","https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf")}`,
+    `<strong>A documented conflict of interest.</strong> In 2023 Blesk sharply criticised the state's purchase of NET4GAS without saying that EPH had also wanted the company; CZ IPI pointed this out. EPH denies interfering. ${S("MediaGuru","https://www.mediaguru.cz/cz-ipi-pise-danielu-kretinskemu-kvuli-stretu-zajmu")}`,
+    `<strong>Media are not the main business.</strong> Most of CMI's revenue comes from abroad; in 2022 CMI posted a loss of CZK 1.3 bn. ${S("MediaGuru","https://www.mediaguru.cz/obrat-czech-media-invest-tvori-vetsinove-zahranicni-media")}`]},
+  {who:"Patrik Tkáč", ini:"PT", alert:true, share:"40%", hold:"J&T Capital Partners", biz:"J&T financial group, 44% of EPH, 44% of AC Sparta",
+   profile:"https://www.cncenter.cz/en/about",
+   media:[["Blesk",1,"https://www.blesk.cz",""],["Aha!",1,"https://www.ahaonline.cz",""],["Sport",1,"https://isport.blesk.cz",""],["E15",1,"https://www.e15.cz",""],["Reflex",1,"https://www.reflex.cz",""],["Evropa 2",1,"https://www.evropa2.cz",""],["Frekvence 1",1,"https://www.frekvence1.cz",""],["Heyfomo.cz",1,"https://www.heyfomo.cz",""]],
+   points:[
+    `<strong>Co-founder of J&amp;T.</strong> He founded the group in 1994; according to the Slovak Spectator he had easier access to capital because his father ran the state bank IRB. ${S("Slovak Spectator","https://spectator.sme.sk/business/c/jt-from-broker-to-banker")}`,
+    `<strong>A silent co-owner.</strong> He holds the stake through J&amp;T Capital Partners and rarely speaks publicly about the media. ${S("MediaGuru","https://www.mediaguru.cz/tkacuv-holding-j-t-capital-partners-prevezme-jeho-podil-v-cmi")}`,
+    `<strong>Same interests as Křetínský.</strong> His structure owns 44% of EPH and J&amp;T holds 44% of Sparta. ${S("J&T","https://www.jtfg.com/en/press-releases/j3idlwdbgf-patrik-tkac-co-founder-of-j-t-finance-group-se-consolidates-joint-investments-with-daniel-kretinsky-into-j-t-capital-partners")}`]}
+ ]},
+ {name:"Penta / Vltava Labe Media", owners:[
+  {who:"Marek Dospiva", ini:"MD", alert:true, share:"approx. 44%", hold:"Penta Investments", biz:"Dr. Max pharmacies, Penta Hospitals, Fortuna, development, Penta Bank",
+   profile:"https://forbes.cz/lists/cesti-dolarovi-miliardari-2024/marek-dospiva/",
+   media:[["Deník",2,"https://www.denik.cz","regional dailies"],["Deník.cz",2,"https://www.denik.cz",""],["Květy",2,"https://www.kvety.cz",""],["Vlasta",2,"",""],["Story",2,"",""],["PNS",2,"","press distribution"]],
+   points:[
+    `<strong>Media as a “nuclear briefcase”.</strong> Before buying Deník he said owning media protects Penta from “irrational attacks”. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2015/04/hn-dospiva-potvrdil-zajem-o-media-v-cesku")}`,
+    `<strong>Healthcare, betting, construction.</strong> Dr. Max, hospitals, Fortuna and development depend on regulation and permits that the regional Deník papers write about. ${S("Forbes","https://forbes.cz/lists/cesti-dolarovi-miliardari-2024/marek-dospiva/")}`,
+    `<strong>Lawsuits against rivals.</strong> In Slovakia, after entering the media market, Penta sued rival newsrooms including Denník N. ${S("MediaGuru","https://www.mediaguru.cz/penta-po-vstupu-do-medii-podala-zaloby-na-konkurenci")}`]},
+  {who:"Jaroslav Haščák", ini:"JH", alert:true, share:"approx. 44%", hold:"Penta Investments (trust fund for his wife and sons)", biz:"Penta co-founder, back in top management since 10/2024",
+   profile:"https://en.wikipedia.org/wiki/Jaroslav_Ha%C5%A1%C4%8D%C3%A1k",
+   media:[["Deník",2,"https://www.denik.cz",""],["Deník.cz",2,"https://www.denik.cz",""],["Květy",2,"https://www.kvety.cz",""],["Vlasta",2,"",""],["Story",2,"",""]],
+   points:[
+    `<strong>A central figure of the Gorilla case.</strong> The file describes his meetings with politicians in 2005–2006; Penta denies bribery and the recordings' authenticity was never confirmed. ${S("E15","https://www.e15.cz/zahranicni/slovenska-prokuratura-zrusila-stihani-spoluzakladatele-penty-hascaka-v-kauze-gorila-1418460")}`,
+    `<strong>Charged, never convicted.</strong> Charged in 2020 and 2022 and held in custody for a month; both prosecutions were annulled and the state apologised. ${S("Penta","https://www.pentainvestments.com/en/jaroslav-hascak-returns-to-pentas-top-management/")}`,
+    `<strong>The stake with the family, the power with him.</strong> He moved his stake into a trust fund for his wife and sons but has been back in top management since October 2024. ${S("ČT24","https://ct24.ceskatelevize.cz/clanek/ekonomika/penta-meni-vlastnickou-strukturu-hascak-prevadi-podil-na-rodinu-33781")}`]}
+ ]},
+ {name:"Economia", owners:[
+  {who:"Zdeněk Bakala", ini:"ZB", alert:false, share:"100%", hold:"Economia", biz:"real estate, formerly OKD; funds the Václav Havel Library",
+   profile:"https://en.wikipedia.org/wiki/Zden%C4%9Bk_Bakala",
+   media:[["Hospodářské noviny",3,"https://hn.cz","daily and HN.cz"],["Aktuálně.cz",3,"https://www.aktualne.cz",""],["Ekonom",3,"https://ekonom.cz","weekly"],["Centrum.cz",3,"https://www.centrum.cz",""]],
+   points:[
+    `<strong>A fortune from OKD.</strong> He promised to sell 44,000 miners' flats to their tenants but sold them to an investor instead; a court ruled the promise was not binding. OKD went insolvent in 2016. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/soud-rozhodl-bakaluv-slib-prodat-byty-najemnikum-nemel-pravni-vahu-116350")}`,
+    `<strong>Subsidised media.</strong> He subsidised Economia for years as “a matter of the heart”; in 2025 turnover was CZK 570 m with a loss of just under CZK 3 m. ${S("Echo24","https://echo24.cz/a/SRmJ6/bakala-dotuje-ztratovou-economii-desitkami-milionu-je-to-srdecni-zalezitost-rika")}`,
+    `<strong>An independence safeguard.</strong> At his initiative an Editorial Independence Board was set up (2019); no other private outlet has one. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2019/09/economia-ustavila-radu-pro-redakcni-nezavislost/")}`]}
+ ]},
+ {name:"Seznam.cz", owners:[
+  {who:"Ivo Lukačovič", ini:"IL", alert:false, share:"100%", hold:"Seznam.cz (holding in Cyprus)", biz:"search engine, Mapy.cz, Sreality, advertising",
+   profile:"https://en.wikipedia.org/wiki/Ivo_Luka%C4%8Dovi%C4%8D",
+   media:[["Seznam Zprávy",4,"https://www.seznamzpravy.cz",""],["Novinky.cz",4,"https://www.novinky.cz",""],["Právo",4,"","97.56% of publisher Borgis"],["Televize Seznam",4,"",""],["Reportér",4,"https://reportermagazin.cz","one-third stake"]],
+   points:[
+    `<strong>The gateway to news in one pair of hands.</strong> The two strongest news sites, a daily and a TV channel, plus the homepage and search engine that decide what people see. ${S("MUP 2026","https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf")}`,
+    `<strong>Feud with the prime minister.</strong> Babiš claims Seznam failed to pay about CZK 900 m in dividend tax and attacks its journalists; Seznam denies it and sued Babiš in March 2026. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-seznam-cz-podal-kvuli-silicim-utokum-na-firmu-zalobu-na-premiera-babise-300397")}`,
+    `<strong>Outspoken views.</strong> He personally gave CZK 100 m to help Ukraine in 2022 and another CZK 100 m in 2025, partly for its defence. The newsroom says he does not interfere with content. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-majitel-seznamu-posle-na-ukrajinu-dalsich-100-milionu-196821")} ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-puvodne-anonymni-dar-na-pomoc-ukrajine-je-od-majitele-seznamu-ivo-lukacovice-294344")}`]}
+ ]},
+ {name:"PPF / CME", owners:[
+  {who:"Renáta Kellnerová", ini:"RK", alert:true, share:"100%", hold:"PPF Group (with daughters Anna, Lara and Marie Isabella)", biz:"telecoms (O2), Škoda Transportation, finance, real estate",
+   profile:"https://www.ppf.eu/en/press-release/renata-kellnerova-and-her-daughters-raise-their-ppf-group-shareholding-to-100",
+   media:[["TV Nova",0,"https://tn.nova.cz","most-watched commercial TV"],["Oneplay",0,"https://www.oneplay.cz","Voyo + O2 TV"],["Nova Sport",0,"",""],["Markíza",0,"","Slovakia"]],
+   points:[
+    `<strong>Broadcaster and network in one.</strong> Nova and the operator O2 belong to the same group, which controls both the content and the route to the viewer. ${S("CzechCrunch","https://cc.cz/desitky-miliard-v-kapse-a-konec-v-ppf-renata-kellnerova-s-dcerami-koupily-podil-petra-kellnera-juniora/")}`,
+    `<strong>The Markíza affair.</strong> Anchor Kovačič was fired in 2024 after speaking on air about attempts at censorship; more journalists left in 2025. PPF denies interfering. ${S("ČT24","https://ct24.ceskatelevize.cz/clanek/svet/po-nastupu-ceskeho-vedeni-dochazelo-k-sikane-tvrdi-koncici-reporterka-markizy-361785")}`,
+    `<strong>A Russia and China legacy.</strong> Home Credit covertly sponsored a China-friendly project through a PR agency; since 2022 the group has left Russia and most of Asia. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/komentar-nemile-zaskoceny-kellner-proti-ppf-se-obraci-jeji-vlastni-lobbing-84713")}`]}
+ ]},
+ {name:"FTV Prima", owners:[
+  {who:"Ivan Zach", ini:"IZ", alert:true, share:"99%", hold:"GES Group", biz:"ZVVZ air-handling, Koh-i-noor Mladá Vožice, real estate, agriculture",
+   profile:"https://forbes.cz/lists/nc26/ivan-zach/",
+   media:[["Prima",1,"https://www.iprima.cz","13 TV channels"],["CNN Prima News",1,"https://cnn.iprima.cz","CNN licence"]],
+   points:[
+    `<strong>An invisible owner.</strong> He gives no interviews; Forbes describes him as a tycoon who avoids the media. ${S("Forbes","https://forbes.cz/lists/nc25/ivan-zach/")}`,
+    `<strong>Contested news coverage in 2015.</strong> A recording published by HlídacíPes showed an instruction to take an anti-refugee line; the broadcasting council found questionable moments but opened no proceedings. ${S("E15","https://www.e15.cz/byznys/ostatni/medialni-obchod-roku-miliardar-zach-ovladl-televizi-prima-1328046")}`,
+    `<strong>Industry and now farming.</strong> GES farms about 12,000 ha and has bought, among others, Agro Střed and ZS Dublovice (almost 3,000 ha); subsidies are a topic Prima reports on. ${S("Forbes","https://forbes.cz/lists/nc26/ivan-zach/")}`]}
+ ]},
+ {name:"Empresa Media", owners:[
+  {who:"Jan Čermák", ini:"JČ", alert:false, share:"100%", hold:"S-24 holding", biz:"debt trading, real estate, hotels",
+   profile:"https://www.newstream.cz/stitek/jan-cermak", konkurz:true,
+   media:[["Týden",3,"","weekly"],["Sedmička",3,"",""],["TV Barrandov",3,"","studio bankrupt since 4/2026; the channel still broadcasts via S-24 akvizice II"]],
+   points:[
+    `<strong>A debt trader.</strong> He took over Empresa through Soukup's debts; he wanted to “clean up and sell” the TV station and buys companies mainly for their land. ${S("Newstream","https://www.newstream.cz/reality/televizi-barrandov-vycistime-pripravime-a-nasledne-prodame-rika-jan-cermak")}`,
+    `<strong>Operations ended.</strong> The reorganisation failed; in May 2026 the court ended the company's operations and the administrator is preparing to sell its trademarks, domains and archive. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-soud-ukoncil-provoz-firmy-barrandov-televizni-studio-podle-nej-neni-udrzitelny-307218")} ${S("MediaGuru","https://www.mediaguru.cz/provozovatel-skupiny-barrandov-pripravuje-zpenezeni-majetku")}`,
+    `<strong>Questionable ties.</strong> In 2025 he faced enforcement over a debt of about €1 m to a Russian businessman; the dispute was settled. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-majitel-tv-barrandov-urovnal-spory-s-rusy-kvuli-dluhu-z-marianskych-lazni-282736")}`]}
+ ]},
+ {name:"Naše Média + SPM Media", owners:[
+  {who:"Marek Španěl", ini:"MŠ", alert:false, share:"co-owner", hold:"Naše Média (over 70% of PL with S. Pavlíček), SPM Media", biz:"game studio Bohemia Interactive (Arma, DayZ)",
+   profile:"https://forbes.cz/lists/nc25/marek-spanel/",
+   media:[["Parlamentní listy",4,"https://www.parlamentnilisty.cz","NFNZ rating B–"],["Echo24",4,"https://echo24.cz",""],["Týdeník Echo",4,"",""],["Hrot",4,"",""],["Radio Prostor",4,"",""]],
+   points:[
+    `<strong>A conservative media house.</strong> Since 2022 he has bought Echo, Hrot and a radio station, building a group with a right-wing conservative profile. ${S("CzechCrunch","https://cc.cz/sef-bohemia-interactive-marek-spanel-se-pousti-do-noveho-dobrodruzstvi-kupuje-vydavatelstvi-echo-media/")}`,
+    `<strong>Buyer of a controversial site.</strong> Parlamentní listy is criticised for pro-Russian narratives and disinformation; he justified the purchase by plurality of opinion. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/ekonomika-firmy-parlamentni-listy-maji-nove-majitele-pluralita-nazoru-je-dulezita-rikaji-232117")}`,
+    `<strong>A critic of the “fight against disinformation”.</strong> He argues it has been captured by a handful of private actors with their own interests. ${S("Forbes","https://forbes.cz/mazat-silene-nazory-neni-reseni-jak-miliardar-spanel-uvazuje-o-svych-mediich/")}`]},
+  {who:"Slavomír Pavlíček", ini:"SP", alert:false, share:"co-owner", hold:"Naše Média (with M. Španěl), SPM Media", biz:"Bohemia Interactive, real estate (Křižík Palace), agriculture",
+   profile:"https://www.mediaguru.cz/slavomir-pavlicek",
+   media:[["Parlamentní listy",4,"https://www.parlamentnilisty.cz",""],["Echo24",4,"https://echo24.cz",""],["Týdeník Echo",4,"",""],["Hrot",4,"",""],["Radio Prostor",4,"",""]],
+   points:[
+    `<strong>The financial half of the duo.</strong> Co-founder of Bohemia Interactive; he runs finance in the SPM group. ${S("Forbes","https://forbes.cz/mazat-silene-nazory-neni-reseni-jak-miliardar-spanel-uvazuje-o-svych-mediich/")}`,
+    `<strong>Political sympathies.</strong> According to the MUP overview, he previously supported politicians from SPD and the Freedom Party (Svobodní). ${S("MUP 2026","https://mup.rozanek.cz/prezentace_vlastnici_medii_2026.pdf")}`,
+    `<strong>Media as a smaller part of the business.</strong> SPM invests in real estate, agriculture and e-shops. ${S("MediaGuru","https://www.mediaguru.cz/slavomir-pavlicek")}`]}
+ ]},
+ {name:"Menší a nezávislá média", owners:[
+  {who:"Independent Press Foundation", ini:"IP", alert:false, share:"57% / 25%", hold:"N media (56.6%), Respekt Media (25%)", biz:"donors: M. Hájek (Livesport), M. Vohánka (Eurowag), L. Winkler (RSJ)",
+   profile:"https://www.mediaguru.cz/denik-n-zvysil-trzby-na-temer-96-milionu-kc-zisk-prekrocil-ctyri-miliony",
+   media:[["Deník N",2,"https://denikn.cz","profit CZK 4.4 m (2025)"],["Respekt",2,"https://www.respekt.cz","other 75%: Denník N SK, Aegis, journalists"]],
+   points:[
+    `<strong>Two liberal titles.</strong> Respekt is owned in quarters by the foundation, Slovak Denník N, Aegis Holding and about 30 journalists. ${S("MediaGuru","https://www.mediaguru.cz/economia-prodava-respekt-novym-vlastnikem-je-respekt-media")}`,
+    `<strong>Entrepreneurs behind the foundation.</strong> In 2021 the founders gave up their personal stakes in favour of the foundation. ${S("MediaGuru","https://www.mediaguru.cz/zakladatele-deniku-n-vlozili-sve-podily-do-nadace")}`,
+    `<strong>Funded by subscriptions.</strong> In 2025 Deník N had revenue of almost CZK 96 m and a profit of over CZK 4 m. ${S("MediaGuru","https://www.mediaguru.cz/denik-n-zvysil-trzby-na-temer-96-milionu-kc-zisk-prekrocil-ctyri-miliony")}`]},
+  {who:"Drtinová, Veselovský et al.", ini:"DV", alert:false, share:"100%", hold:"DVTV", biz:"D. Drtinová, M. Veselovský, J. Rozkošný, J. Ouředník",
+   profile:"https://www.mediaguru.cz/dvtv-jde-na-slovensko-pobocku-zalozil-byvaly-moderator-rtvs",
+   media:[["DVTV",0,"https://dvtv.cz","subscription"]],
+   points:[
+    `<strong>Journalists as owners.</strong> DVTV is owned by its presenters and managers and funded by subscriptions. ${S("MediaGuru","https://www.mediaguru.cz/konec-dvtv-extra-v-bezplatnem-dvb-t2-vysilani")}`,
+    `<strong>Off terrestrial TV.</strong> The DVTV Extra channel left DVB-T2 at the end of 2025. ${S("MediaGuru","https://www.mediaguru.cz/konec-dvtv-extra-v-bezplatnem-dvb-t2-vysilani")}`,
+    `<strong>Formerly with Economia.</strong> From 2014 it worked with Aktuálně.cz; today it has its own site and a Slovak branch. ${S("MediaGuru","https://www.mediaguru.cz/dvtv-jde-na-slovensko-pobocku-zalozil-byvaly-moderator-rtvs")}`]},
+  {who:"Robert Čásenský", ini:"RČ", alert:false, share:"majority", hold:"Reportér magazín (Seznam.cz 1/3)", biz:"editor-in-chief of Seznam Zprávy since 1/2025",
+   profile:"https://www.seznamzpravy.cz/clanek/redakce-novym-sefredaktorem-seznam-zprav-je-robert-casensky-267271",
+   media:[["Reportér",3,"https://reportermagazin.cz","monthly and website"]],
+   points:[
+    `<strong>Owner here, editor-in-chief elsewhere.</strong> He founded Reportér in 2014; since January 2025 he has run Seznam Zprávy. ${S("Seznam Zprávy","https://www.seznamzpravy.cz/clanek/redakce-novym-sefredaktorem-seznam-zprav-je-robert-casensky-267271")}`,
+    `<strong>Seznam as co-owner.</strong> Seznam.cz bought a third of the publisher. ${S("MediaGuru","https://www.mediaguru.cz/robert-casensky-povede-seznam-zpravy-seznam-vstupuje-do-magazinu-reporter")}`,
+    `<strong>Reportér Foundation.</strong> It supports quality journalism, such as reporting trips and demanding investigative projects. ${S("MediaGuru","https://www.mediaguru.cz/nadacni-fond-zacal-sbirat-na-novy-magazin-reporter")}`]},
+  {who:"Institute of Independent Journalism", ini:"ÚNŽ", alert:false, share:"100%", hold:"registered institute (non-profit)", biz:"donations, grants, crowdfunding",
+   profile:"https://hlidacipes.org/o-nas-2/english-summary/",
+   media:[["HlídacíPes.org",0,"https://hlidacipes.org","investigative"]],
+   points:[
+    `<strong>A non-profit operator.</strong> Run by Ondřej Neumann and funded by donations and grants. ${S("Annual report","https://hlidacipes.org/src/uploads/2025/08/Vyrocni-zprava-2024-def-1.pdf")}`,
+    `<strong>Link to Economia.</strong> Lenka Černá, CEO of Bakala's Economia, is involved in the institute. ${S("Forbes","https://forbes.cz/lists/zeny26/lenka-cerna/")}`,
+    `<strong>Started with industry money.</strong> Its launch was backed by the Czech Industrialists' Foundation, later by Pavel Baudiš. ${S("MediaGuru","https://www.mediaguru.cz/baudis-podporil-web-hlidacipes-org-ten-organizuje-sbirku")}`]},
+  {who:"Sabina Slonková", ini:"SS", alert:false, share:"100%", hold:"Dead Line Media", biz:"journalist, editor-in-chief of Neovlivní.cz",
+   profile:"https://www.podnikatel.cz/rejstrik/dead-line-media-s-r-o-03664317/",
+   media:[["Neovlivní.cz",1,"https://neovlivni.cz","editor-in-chief Sabina Slonková"]],
+   points:[
+    `<strong>Sole owner since 2016.</strong> According to the commercial register she has held 100% of Dead Line Media since 19 Oct 2016 and is also its managing director. ${S("Commercial register","https://www.podnikatel.cz/rejstrik/dead-line-media-s-r-o-03664317/")}`,
+    `<strong>Took the company over from Unger.</strong> Jakub Unger founded Dead Line Media in 2015; in summer 2016 Slonková replaced him at the head of the company and Unger left to build Seznam Zprávy. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2016/08/jednatelem-deadlinemedia-je-sabina-slonkova")}`,
+    `<strong>The owner is also the editor-in-chief.</strong> So the site has no owner outside the newsroom. ${S("MediaGuru","https://www.mediaguru.cz/clanky/2015/03/slonkova-spustila-novy-web-neovlivni-cz")}`]}
+ ]}
+];
+
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pillOf = {"Mafra a Londa":"Mafra","Czech Media Invest":"CMI","Penta / Vltava Labe Media":"Penta / VLM","Economia":"Economia","Seznam.cz":"Seznam","PPF / CME":"PPF / CME","FTV Prima":"Prima / GES","Empresa Media":"Empresa","Naše Média + SPM Media":"SPM / Naše Média"};
+const pillOwner = {"Nadace Independent Press":"N media / Respekt","Independent Press Foundation":"N media / Respekt","Drtinová, Veselovský a spol.":"DVTV","Drtinová, Veselovský et al.":"DVTV","Robert Čásenský":"Reportér","Ústav nezávislé žurnalistiky":"HlídacíPes","Institute of Independent Journalism":"HlídacíPes","Sabina Slonková":"Dead Line Media"};
+const T = {
+  cs:{key:"cs",pub:"parlament + rady",konkurz:"konkurz",unver:"neověřeno",risk:"Doložené riziko ovlivňování",hold:"Vlastní přes",biz:"Další byznys",title:"Komu patří česká média"},
+  en:{key:"en",pub:"parliament + councils",konkurz:"insolvency",unver:"unverified",risk:"Documented risk of influence",hold:"Owns through",biz:"Other business",title:"Who Owns Czech Media"}};
+const mediaLink = (m, cls, lazy) => m[2]
+  ? `<a class="md tall${cls||''}" ${lazy?'data-href':'href'}="${m[2]}" target="_blank" rel="noopener">${esc(m[0])}</a>`
+  : `<span class="md tall${cls||''}">${esc(m[0])}</span>`;
+
+/* ---------- public service media explainer: content (cs / en) ---------- */
+const PSRC = {
+  senat: ["https://www.mediaguru.cz/prezident-podepsal-vstup-senatu-do-volby-rady-ct-a-cro", "MediaGuru"],
+  ctk:   ["https://www.mediaguru.cz/byvaly-mluvci-jiri-ovcacek-byl-zvolen-do-rady-ctk", "MediaGuru"],
+  popl:  ["https://www.mediaguru.cz/prehled-zmena-poplatku-za-ct-a-cro-kdo-kdy-a-kolik-plati", "MediaGuru"],
+  cteni: ["https://www.mediaguru.cz/vladni-koalice-protlacila-ve-snemovne-zruseni-poplatku-pro-ct-a-cro-v-prvnim-cteni", "MediaGuru"],
+  vybor: ["https://www.ceskenoviny.cz/zpravy/2894688", "ČTK"],
+  ct28:  ["https://www.ceskenoviny.cz/zpravy/2899949", "ČTK"],
+  model: ["https://www.ceskenoviny.cz/zpravy/2895722", "ČTK"],
+  redit: ["https://www.mediaguru.cz/generalni-reditele-ct-a-cro-znovu-varuji-pred-poklesem-financovani", "MediaGuru"],
+  ebu:   ["https://www.ceskenoviny.cz/index_view.php?id=2842077", "ČTK"],
+  ek:    ["https://www.seznamzpravy.cz/clanek/318984", "Seznam Zprávy / ČTK"],
+  lidi:  ["https://www.ceskenoviny.cz/index_view.php?id=2875403", "ČTK"]
+};
+const ps = k => ` <a class="src" href="${PSRC[k][0]}" target="_blank" rel="noopener">${PSRC[k][1]}</a>`;
+
+const PUB = {
+ cs: {
+  title: "Veřejnoprávní média: kdo je řídí a kým jsou\u00a0placená?",
+  titleM: "Veřejnoprávní média: kdo je řídí a\u00a0kým\u00a0jsou placená?",
+  intro: `Česká televize, Český rozhlas a Česká tisková kancelář mají vlastní vedení a kontrolní rady. Parlament volí radní, není ale vlastníkem. ČTK je od roku 1993 veřejnoprávní instituce, majetkově a hospodářsky oddělená od státu.${ps('ctk')}`,
+  now: "Platné k 9. 11.", prop: "Projednávaný návrh", risk: "Možné dopady",
+  s1: "Kdo je řídí a kontroluje?",
+  chain: [["Parlament","volí"],["radu","vybírá"],["ředitele","řídí"],["instituci",""]],
+  s1note: `Rada vykonává veřejnou kontrolu a vybírá vedení, u ČTK schvaluje i rozpočet. Výběr radních parlamentem není totéž jako přímé řízení redakcí.${ps('ctk')}`,
+  orgs: [
+    ["Česká televize", "Rada ČT", "18 členů", `12 volí Poslanecká sněmovna, 6 Senát. Generálního ředitele jmenuje Rada ČT.${ps('senat')}`],
+    ["Český rozhlas",  "Rada ČRo", "9 členů", `6 volí Poslanecká sněmovna, 3 Senát. Generálního ředitele jmenuje Rada ČRo.${ps('senat')}`],
+    ["ČTK",            "Rada ČTK", "7 členů", `Všechny volí Poslanecká sněmovna na pět let. Rada volí generálního ředitele a schvaluje rozpočet.${ps('ctk')}`]
+  ],
+  s2: "Odkud přicházejí peníze?",
+  money: [
+    ["Česká televize", "150 Kč", "měsíčně", `Televizní poplatek, jednou za domácnost (ne za každý přístroj); platí i firmy od 25 zaměstnanců. Osvobozeny jsou mj. nízkopříjmové domácnosti a lidé s těžkým zrakovým či sluchovým postižením.${ps('popl')}`],
+    ["Český rozhlas",  "55 Kč",  "měsíčně", `Rozhlasový poplatek, také jednou za domácnost; platí i firmy od 25 zaměstnanců. Platí stejné výjimky jako u televize.${ps('popl')}`],
+    ["ČTK",            "0 Kč",   "z poplatků", `Nedostává poplatky ani státní dotace. Náklady pokrývá z vlastní činnosti, hlavně prodejem zpráv a dalších služeb.${ps('ctk')}`]
+  ],
+  quote: "Veřejnoprávní neznamená placené ze státního rozpočtu. ČT a ČRo dnes platí hlavně poplatníci, ČTK hlavně zákazníci jejích služeb.",
+  s3: "Co se navrhuje změnit?",
+  s3meta: "Stav k 13. 11. 2026",
+  s3text: `Vládní návrh ruší televizní a rozhlasové poplatky a nahrazuje je penězi ze státního rozpočtu, a to od roku 2027. Sněmovna ho posunula dál v prvním čtení 24. 10. 2026 ve 4:36 ráno.${ps('cteni')} Mediální výbor přerušil projednávání do 10. 12., veřejné slyšení je plánováno na konec listopadu; druhé čtení se čeká v lednu.${ps('vybor')}${ps('ct28')} ČT žádá, aby změna platila nejdříve od začátku roku 2028.${ps('ct28')}`,
+  s3still: "Dosavadní poplatky zatím platí.",
+  amounts: "Částky v návrhu (ročně)",
+  amt: [["ČT", "5,74 mld. Kč", "z poplatků ČT na příští rok čeká 7,05 mld. Kč"], ["ČRo", "2,065 mld. Kč", "zhruba o 400 mil. Kč méně než dnes"]],
+  amtnote: `Dohromady asi 7,8 mld. Kč ročně, zhruba o 1,4 mld. Kč méně, než obě instituce dostávají dnes. Jde o návrh z prvního čtení, ne o schválený rozpočet.${ps('cteni')}${ps('ct28')}`,
+  s4: "Co se může stát po zrušení poplatků?",
+  scen: [
+    ["A", "Oslabení nezávislosti", `EBU se 17 veřejnoprávními médii a novinářskými organizacemi upozorňuje, že návrh neobsahuje ústavní ani podobně silné záruky proti politickému vlivu na budoucí financování.${ps('ebu')} Před oslabením nezávislosti varuje i ředitel ČRo René Zavoral.${ps('redit')} Evropská komise situaci pozorně sleduje. Koalice tvrdí, že jejím cílem není ovládnout ČT ani ČRo.${ps('ek')}`],
+    ["B", "Propouštění a programová omezení", `Podle ČT by s výpadkem zhruba 1,3 mld. Kč nemohla plnit závazky do roku 2030, např. animovanou, dokumentární a dětskou tvorbu nebo regionální a zahraniční zpravodajství.${ps('ct28')} Už teď plánuje do roku 2030 snížit počet zaměstnanců o 12 % a omezit investice do nových pořadů.${ps('lidi')} ČRo by měl asi o 400 mil. Kč méně.${ps('redit')} Jde o varování a plány, ne o provedené škrty.`],
+    ["C", "Náhrada ze státního rozpočtu", `Místo poplatků by ČT a ČRo dostávaly příspěvek ze státního rozpočtu. Zvýšil by se, až souhrnná inflace dosáhne 10 %; dnešní model počítá se 6 %.${ps('ct28')} Premiér Andrej Babiš zmínil i dobrovolné placení poplatků; konečný model se dál projednává.${ps('model')}`]
+  ],
+  ctkTitle: "A co ČTK?",
+  ctkText: `Zrušení poplatků se jí přímo netýká: z poplatků financována není a nedostává ani státní dotace.${ps('ctk')}`,
+  outlets: "Média", srcT: "Zdroje", photo: "foto"
+ },
+ en: {
+  title: "Public service media: who runs them and who funds\u00a0them?",
+  intro: `Czech Television, Czech Radio and the Czech News Agency each have their own management and supervisory councils. Parliament elects the council members, but it is not the owner. Since 1993 ČTK has been a public-law institution, separate from the state in its property and finances.${ps('ctk')}`,
+  now: "In force today", prop: "Proposal under debate", risk: "Possible effects",
+  s1: "Who runs and oversees them?",
+  chain: [["Parliament","elects"],["council","selects"],["director","runs"],["institution",""]],
+  s1note: `The council provides public oversight and chooses the management; at ČTK it also approves the budget. Parliament electing council members is not the same as running the newsrooms.${ps('ctk')}`,
+  orgs: [
+    ["Czech Television", "ČT Council", "18 members", `12 elected by the Chamber of Deputies, 6 by the Senate. The council appoints the director general.${ps('senat')}`],
+    ["Czech Radio",      "ČRo Council", "9 members", `6 elected by the Chamber of Deputies, 3 by the Senate. The council appoints the director general.${ps('senat')}`],
+    ["ČTK (news agency)","ČTK Council", "7 members", `All elected by the Chamber of Deputies for five years. The council elects the director general and approves the budget.${ps('ctk')}`]
+  ],
+  s2: "Where does the money come from?",
+  money: [
+    ["Czech Television", "CZK 150", "per month", `TV licence fee, once per household (not per device); companies with 25+ employees pay too. Exempt are, among others, low-income households and people with severe visual or hearing impairment.${ps('popl')}`],
+    ["Czech Radio",      "CZK 55",  "per month", `Radio licence fee, also once per household; companies with 25+ employees pay too. The same exemptions apply as for TV.${ps('popl')}`],
+    ["ČTK",              "CZK 0",   "from fees", `Receives neither licence fees nor state subsidies. It covers its costs from its own activities, mainly selling news and other services.${ps('ctk')}`]
+  ],
+  quote: "Public service does not mean paid from the state budget. Today ČT and ČRo are paid mainly by licence-fee payers, ČTK mainly by the clients of its services.",
+  s3: "What change is proposed?",
+  s3meta: "Status as of 13 Nov 2026",
+  s3text: `A government bill abolishes the TV and radio licence fees from 2027 and replaces them with money from the state budget. The Chamber passed it at first reading on 24 Oct 2026 at 4:36 a.m.${ps('cteni')} The media committee has paused the debate until 10 Dec, with a public hearing planned for late November; the second reading is expected in January.${ps('vybor')}${ps('ct28')} ČT asks that the change take effect no earlier than the start of 2028.${ps('ct28')}`,
+  s3still: "The current fees still apply.",
+  amounts: "Amounts in the bill (per year)",
+  amt: [["ČT", "CZK 5.74 bn", "ČT expects CZK 7.05 bn from fees next year"], ["ČRo", "CZK 2.065 bn", "about CZK 400 m less than today"]],
+  amtnote: `Together about CZK 7.8 bn a year, roughly CZK 1.4 bn less than both institutions receive today. These figures come from the bill at first reading, not an approved budget.${ps('cteni')}${ps('ct28')}`,
+  s4: "What could happen if the fees are abolished?",
+  scen: [
+    ["A", "Weaker independence", `The EBU, together with 17 public media and journalists' organisations, points out that the bill contains no constitutional or similarly strong guarantees against political influence over future funding.${ps('ebu')} ČRo director René Zavoral also warns of weaker independence.${ps('redit')} The European Commission is following the situation closely. The coalition says it does not aim to take control of ČT or ČRo.${ps('ek')}`],
+    ["B", "Layoffs and programme cuts", `ČT says a shortfall of about CZK 1.3 bn would leave it unable to meet its obligations up to 2030, such as animation, documentaries, children's programmes and regional and foreign news.${ps('ct28')} It already plans to cut its staff by 12% by 2030 and to invest less in new programmes.${ps('lidi')} ČRo would get about CZK 400 m less.${ps('redit')} These are warnings and plans, not cuts already made.`],
+    ["C", "Replacement from the state budget", `Instead of fees, ČT and ČRo would receive a contribution from the state budget. It would rise once cumulative inflation reaches 10%; today's model uses 6%.${ps('ct28')} Prime Minister Andrej Babiš has also mentioned voluntary fee payments; the final model is still being negotiated.${ps('model')}`]
+  ],
+  ctkTitle: "And ČTK?",
+  ctkText: `Abolishing the fees does not directly affect it: it is not funded by them and receives no state subsidies either.${ps('ctk')}`,
+  outlets: "Media", srcT: "Sources", photo: "photo"
+ }
+};
+
+/* desktop tweaks per photo: --ty moves it up/down, --pw sets its width (phone ignores both) */
+const PHOTO_STYLE = {1: ';--ty:calc(-1 * var(--pad))', 3: ';--ty:-210px', 4: ';--ty:-160px', 5: ';--pw:130%;--ty:-90px'};
+/* layout: [grid-column, grid-row, margin-top] per piece on the 12-column collage */
+function pubPanel(lang, media){
+  const P = PUB[lang];
+  const tw = str => String(str).split(' ').map(w => `<span class="tw">${w}</span>`).join(' ');
+  const at = (c, r, mt, extra='') => `style="grid-column:${c};grid-row:${r};margin-top:${mt||0}px${extra}"`;
+  const tag = k => `<span class="ptag ${k}">${P[k]}</span>`;
+  const photo = (n, c, r, mt, side) => `<figure class="pphoto${side?' l':''}${n === 2 ? ' mob' : ''}" data-name="foto-${n}.png / .jpg" ${at(c, r, mt, (PHOTO_STYLE[n] || '') + ';--pml:' + (c.startsWith('1 ') ? 'calc(-1 * var(--pad))' : 'calc(100% - var(--pw) + var(--pad))'))}><img src="foto-${n}.jpg" data-n="${n}" alt="" loading="lazy" onerror="pubImgErr(this)" onload="pubImgOk(this)"></figure>`;
+  const links = media.map(m => m[2] ? `<a href="${m[2]}" target="_blank" rel="noopener">${esc(m[0])}</a>` : esc(m[0])).join(' · ');
+  const used = [...new Set(Object.keys(PSRC))];
+  return `<div class="pubgfx" lang="${lang}">
+  <div class="pbox big phead" ${at('1 / 8', '1', 0)}><h3><span class="tdk">${tw(P.title)}</span><span class="tmb">${tw(P.titleM || P.title)}</span></h3><p>${P.intro}</p><p class="pmeta">${P.outlets}: ${links}</p></div>
+  ${photo(1, '8 / 13', '1 / 3', 0)}
+  <div class="pbox phead" ${at('9 / 13', '1', 0, ';align-self:end')}><div class="lbl"><span class="pno">01</span>${tag('now')}</div><h4>${tw(P.s1)}</h4></div>
+  ${P.orgs.map((o, i) => `<div class="pbox" ${at(['1 / 5','5 / 9','9 / 13'][i], '2', 0)}><h4>${tw(o[0])}</h4><span class="pnum">${tw(o[2])}</span><p><strong>${o[1]}.</strong> ${o[3]}</p></div>`).join('')}
+  ${photo(2, '8 / 13', '3 / 6', 80)}
+  <div class="pbox pnote" ${at('7 / 13', '3', 0)}><div class="pchain">${[P.chain.slice(0, 2), P.chain.slice(2)].map(part => `<div class="ln">${part.map(([n, v]) => `<b>${tw(n)}</b>${v ? `<i>${v}</i>` : ''}`).join('')}</div>`).join('')}</div><p>${P.s1note}</p></div>
+  <div class="pbox phead" ${at('6 / 12', '5', 0)}><div class="lbl"><span class="pno">02</span>${tag('now')}</div><h3>${tw(P.s2)}</h3></div>
+  ${photo(3, '1 / 5', '5 / 7', 20, true)}
+  ${P.money.map((m, i) => `<div class="pbox" ${at(['1 / 5','5 / 9','9 / 13'][i], '6', 0)}><h4>${tw(m[0])}</h4><span class="pnum">${tw(m[1])} <small>${m[2]}</small></span><p>${m[3]}</p></div>`).join('')}
+  ${photo(4, '9 / 13', '7 / 9', 30)}
+  <div class="pbox pnote" ${at('1 / 8', '7', 30)}><h4>${tw(P.quote)}</h4></div>
+  <div class="pbox phead" ${at('1 / 8', '8', 10)}><div class="lbl"><span class="pno">03</span>${tag('prop')}<span class="pmeta" style="margin:0">${P.s3meta}</span></div><h3>${tw(P.s3)}</h3><p>${P.s3text}</p><p><strong>${P.s3still}</strong></p></div>
+  <div class="pbox" ${at('8 / 13', '8', 60)}><h4>${tw(P.amounts)}</h4>${P.amt.map(a => `<p><span class="pnum">${tw(a[0]+" "+a[1])}</span>${a[2]}</p>`).join('')}<p class="psrc">${P.amtnote}</p></div>
+  ${photo(5, '8 / 13', '9 / 11', 0)}
+  <div class="pbox phead" ${at('1 / 8', '9', 20)}><div class="lbl"><span class="pno">04</span>${tag('risk')}</div><h3>${tw(P.s4)}</h3></div>
+  ${P.scen.map((s, i) => `<div class="pbox" ${at(['1 / 5','5 / 9','9 / 13'][i], '10', [0, 40, 110][i])}><div class="lbl"><span class="pno">${s[0]}</span></div><h4>${tw(s[1])}</h4><p>${s[2]}</p></div>`).join('')}
+  <div class="pbox pnote" ${at('2 / 7', '11', 0)}><h4>${tw(P.ctkTitle)}</h4><p>${P.ctkText}</p></div>
+  <div class="pbox pnote psrc" ${at('7 / 13', '11', 30)}><h4>${tw(P.srcT)}</h4><ol>${used.map(k => `<li><a href="${PSRC[k][0]}" target="_blank" rel="noopener">${PSRC[k][1]}</a> <span style="opacity:.7">${PSRC[k][0].replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</span></li>`).join('')}</ol></div>
+</div>`;
+}
+
+/* stepped outline like the title blocks: top and bottom edges jump between two levels on a 12px grid */
+function stepPath(W, H, seed){
+  const u = 12; let s = seed;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const cuts = n => { const xs = [0]; const k = 2 + Math.floor(rnd() * 3);
+    for (let i = 1; i < k; i++) xs.push(Math.round((W * (i / k + (rnd() - .5) * .25)) / u) * u);
+    xs.push(W); return xs; };
+  const lv = (n, a, b) => { const v = []; for (let i = 0; i < n; i++) v.push(rnd() < .5 ? a : b); if (v.every(x => x === v[0])) v[n - 1] = v[0] === a ? b : a; return v; };
+  const tx = cuts(), bx = cuts(); const t = lv(tx.length - 1, 0, u), b = lv(bx.length - 1, H, H - u);
+  const X = x => Math.min(W - 1, Math.max(1, x)), Y = y => Math.min(H - 1, Math.max(1, y));
+  let d = `M${X(0)} ${Y(t[0])}`;
+  for (let i = 0; i < t.length; i++) { d += ` L${X(tx[i + 1])} ${Y(t[i])}`; if (i < t.length - 1) d += ` L${X(tx[i + 1])} ${Y(t[i + 1])}`; }
+  d += ` L${X(W)} ${Y(b[b.length - 1])}`;
+  for (let i = b.length - 1; i >= 0; i--) { d += ` L${X(bx[i])} ${Y(b[i])}`; if (i > 0) d += ` L${X(bx[i])} ${Y(b[i - 1])}`; }
+  return d + ' Z';
+}
+const edgeRO = ('ResizeObserver' in window) ? new ResizeObserver(es => es.forEach(e => drawEdge(e.target))) : null;
+function drawEdge(box){
+  const W = Math.round(box.offsetWidth), H = Math.round(box.offsetHeight); if (!W || !H) return;
+  let svg = box.querySelector(':scope > svg.edge');
+  if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'edge'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<path shape-rendering="crispEdges" stroke-width="2" stroke-linejoin="miter"/>'; box.prepend(svg); }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const p = svg.firstChild, head = box.classList.contains('phead'), note = box.classList.contains('pnote');
+  p.setAttribute('d', stepPath(W, H, +box.dataset.seed || 7));
+  p.setAttribute('fill', head ? '#000' : note ? 'none' : '#fff');
+  p.setAttribute('stroke', note ? getComputedStyle(box).color : '#000');
+  if (note) { p.setAttribute('stroke-dasharray', '0 6'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-width', '2.4'); p.removeAttribute('shape-rendering'); }
+}
+/* photos: try foto-N.jpg, then foto-N.png (transparent cut-outs are shown whole), else a grey placeholder */
+function pubImgErr(img){
+  if (!img.dataset.png) { img.dataset.png = 1; img.classList.add('png'); img.src = 'foto-' + img.dataset.n + '.png'; return; }
+  const fig = img.parentNode; fig.classList.add('empty'); img.remove(); placeCaps(fig.closest('.pubgfx'));
+}
+function pubImgOk(img){ img.parentNode.classList.add('loaded'); placeCaps(img.closest('.pubgfx')); }
+
+/* credits sit on the photo, preferably top right, and never on top of a box: try candidate spots until one is free */
+function placeCaps(root){
+  if (!root || !root.offsetWidth) return;
+  const boxes = [...root.querySelectorAll('.pbox')].map(b => b.getBoundingClientRect());
+  root.querySelectorAll('.pcap:not([hidden])').forEach(cap => {
+    const fig = cap.parentNode, P = fig.getBoundingClientRect(); if (!P.width) return;
+    cap.style.left = '0px'; cap.style.top = '0px'; cap.style.right = 'auto';
+    const w = cap.offsetWidth, h = cap.offsetHeight, m = 10;
+    const hits = boxes.filter(b => b.right > P.left && b.left < P.right && b.bottom > P.top && b.top < P.bottom);
+    const ys = [P.top + m, ...hits.map(b => b.bottom + m), P.bottom - h - m, ...hits.map(b => b.top - h - m)];
+    const xs = [P.right - w - m, P.left + m];
+    const free = (x, y) => x >= P.left && y >= P.top && x + w <= P.right && y + h <= P.bottom &&
+      !boxes.some(b => x < b.right + 2 && x + w > b.left - 2 && y < b.bottom + 2 && y + h > b.top - 2);
+    let spot = null;
+    for (const x of xs) { for (const y of ys) if (free(x, y)) { spot = [x, y]; break; } if (spot) break; }
+    if (!spot) spot = [xs[0], P.top + m];
+    cap.style.left = Math.round(spot[0] - P.left) + 'px'; cap.style.top = Math.round(spot[1] - P.top) + 'px';
+  });
+}
+const capRO = ('ResizeObserver' in window) ? new ResizeObserver(es => es.forEach(e => placeCaps(e.target))) : null;
+function initPub(root){
+  if (capRO) root.querySelectorAll('.pubgfx').forEach(g => capRO.observe(g));
+  root.querySelectorAll('.pubgfx .pbox').forEach((b, i) => { b.dataset.seed = 11 + i * 37; drawEdge(b); if (edgeRO) edgeRO.observe(b); });
+}
+
+const twWords = str => esc(str).split(' ').map(w => `<span class="tw">${w}</span>`).join(' ');
+function renderRegister(groups, el, pre, t){
+  let n = 0, html = '';
+  groups.forEach(g => g.owners.forEach(o => {
+    n++;
+    const id = pre+n;
+    const grp = pillOwner[o.who] || (g.name==="Veřejná služba" ? t.pub : pillOf[g.name]) || g.name;
+    const tags = `<span class="pill">${esc(grp)}</span>` + (o.konkurz?`<span class="pill grey">${t.konkurz}</span>`:'') + (o.unverified?`<span class="pill grey">${t.unver}</span>`:'');
+    const small = o.unverified ? ' small' : '';
+    html += `<div class="row${o.alert?' hot':''}${o.pub?' pub':''}" id="${id}" aria-expanded="false">
+    <div class="rowhead" role="button" tabindex="0" aria-controls="${id}-d" aria-expanded="false">
+      <span class="who">${o.alert?`<span class="alert" title="${t.risk}">!</span>`:''}<a class="nm tall" data-href="${o.profile}" target="_blank" rel="noopener">${twWords(o.who)}</a>${tags}</span>
+      <span class="media">${o.media.map(m=>mediaLink(m,'',true)).join('')}</span>
+      <span class="sh tall${small}">${twWords(o.share.replace(/ %/g," %"))}</span>
+    </div>
+    ${o.pub ? `<div class="dossier pubd" id="${id}-d" hidden>${pubPanel(t.key, o.media)}</div>` : `<div class="dossier" id="${id}-d" hidden>
+      <div class="facts"><dl><dt>${t.hold}</dt><dd>${esc(o.hold)}</dd><dt>${t.biz}</dt><dd>${esc(o.biz)}</dd></dl></div>
+      <ol class="points">${o.points.map((p,i)=>`<li><span class="no tall">0${i+1}</span><span>${p}</span></li>`).join('')}</ol>
+      <ul class="outlets">${o.media.map(m=>`<li>${mediaLink(m)}<span class="note">${esc(m[3]||'')}</span></li>`).join('')}</ul>
+    </div>`}
+  </div>`;
+  }));
+  el.innerHTML = html;
+}
+const reg = document.getElementById('register'), regEn = document.getElementById('registerEn');
+renderRegister(groupsCs, reg, 'r', T.cs);
+renderRegister(groupsEn, regEn, 'e', T.en);
+initPub(document);
+
+function setRow(row, open){
+  row.setAttribute('aria-expanded', open);
+  row.querySelector('.rowhead').setAttribute('aria-expanded', open);
+  row.querySelector('.dossier').hidden = !open;
+  /* summary links only become real links once the row is unfolded */
+  row.querySelectorAll('.rowhead a[data-href]').forEach(a => open ? a.setAttribute('href', a.dataset.href) : a.removeAttribute('href'));
+}
+[reg, regEn].forEach(R => R.addEventListener('click', e => {
+  const head = e.target.closest('.rowhead'); if (!head) return;
+  const row = head.parentElement, open = row.getAttribute('aria-expanded') === 'true';
+  const link = e.target.closest('a');
+  if (link && open) return;            // once a row is open, the name opens the profile and media open the outlet
+  if (link) e.preventDefault();        // in a collapsed row any tap (also on a phone) just unfolds it
+  setRow(row, !open);
+}));
+[reg, regEn].forEach(R => R.addEventListener('keydown', e => {
+  const head = e.target.classList && e.target.classList.contains('rowhead') ? e.target : null;
+  if (head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const r = head.parentElement; setRow(r, r.getAttribute('aria-expanded') !== 'true'); }
+}));
+const all = open => document.querySelectorAll('.row').forEach(r => setRow(r, open));
+
+const frame = document.getElementById('frame');
+/* Instagram portrait 4:5 (1080 x 1350): shrink the type until the whole register fits */
+function fitPortrait(fr){
+  let k = 1.9;
+  fr.style.minHeight = '';
+  fr.style.setProperty('--k', k);
+  while (fr.offsetHeight > fr.offsetWidth * 1.25 && k > 0.6) { k -= 0.02; fr.style.setProperty('--k', k.toFixed(2)); }
+  fr.style.minHeight = (fr.offsetWidth * 1.25) + 'px';
+}
+function fitIg(){
+  frame.style.minHeight = '';
+  if (!document.body.classList.contains('ig')) { frame.style.removeProperty('--k'); return; }
+  fitPortrait(frame);
+}
+const setIg = on => { document.body.classList.toggle('ig', on); fitIg(); };
+
+/* PNG export: the Instagram portrait layout is rebuilt in a hidden 1080px iframe (so media queries and
+   container units match), fitted to 4:5, drawn through an SVG foreignObject onto a canvas, then shared or downloaded. */
+const EXPORT_BLOCKS = [[0,0],[8,8],[16,16],[16,184],[8,176],[16,168]];
+const pngBtn = document.getElementById('pngExport');
+pngBtn.addEventListener('click', async () => {
+  const en = document.body.classList.contains('en');
+  const W = 1080, H = 1350, SCALE = 2;
+  const label = pngBtn.innerHTML;
+  pngBtn.disabled = true; pngBtn.textContent = en ? 'Exporting…' : 'Exportuji…';
+  const ifr = document.createElement('iframe');
+  try {
+    const css = [...document.querySelectorAll('style')].map(x => x.textContent).join('\n') +
+      `\n[hidden]{display:none!important}html,body{margin:0;padding:0;background:#fff}
+       body.ig .wrap{width:${W}px!important;margin:0!important;box-shadow:none!important}`;
+    const clone = frame.cloneNode(true);
+    clone.querySelectorAll('.trail,.fl').forEach(c => c.classList.remove('trail', 'fl'));
+    clone.querySelectorAll('.dossier').forEach(d => d.hidden = true);
+    clone.querySelectorAll('img[onload],img[onerror]').forEach(i => { i.removeAttribute('onload'); i.removeAttribute('onerror'); });
+    /* export look: every title word shown white (as if clicked) and a few extra 8x8 black squares at both ends for balance */
+    clone.querySelectorAll('.igt .cell.wc, .igt .glyph, .igt .wsvg .wo').forEach(c => c.classList.add('w'));
+    clone.querySelectorAll('.igt .tfine').forEach(fn => {
+      const FC = 192, cells = fn.children;
+      EXPORT_BLOCKS.forEach(([r0, c0]) => { for (let r = r0; r < r0 + 8; r++) for (let c = c0; c < c0 + 8; c++) {
+        const cell = cells[r * FC + c]; if (cell && !cell.classList.contains('wc')) cell.classList.add('on'); } });
+    });
+    clone.style.cssText = '';
+    ifr.style.cssText = `position:fixed;left:-${W*3}px;top:0;width:${W}px;height:${H}px;border:0;visibility:hidden`;
+    document.body.appendChild(ifr);
+    const d = ifr.contentDocument;
+    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>'); d.close();
+    const st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+    d.body.className = 'ig' + (en ? ' en' : '');
+    d.body.appendChild(d.importNode(clone, true));
+    const fr = d.getElementById('frame');
+    fitPortrait(fr);
+    fr.style.height = H + 'px'; fr.style.overflow = 'hidden';
+    const xml = new XMLSerializer().serializeToString(d.documentElement);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}">${xml}</foreignObject></svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const cv = document.createElement('canvas'); cv.width = W * SCALE; cv.height = H * SCALE;
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('toBlob')), 'image/png'));
+    const name = en ? 'who-owns-czech-media.png' : 'komu-patri-ceska-media.png';
+    const file = new File([blob], name, { type: 'image/png' });
+    let shared = false;
+    if (navigator.canShare && matchMedia('(pointer:coarse)').matches && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); shared = true; } catch (e) { shared = e && e.name === 'AbortError'; }
+    }
+    if (!shared) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  } catch (e) {
+    console.error(e);
+    pngBtn.textContent = en ? 'Export failed – try Chrome' : 'Export selhal – zkus Chrome';
+    setTimeout(() => { pngBtn.innerHTML = label; }, 3000);
+    ifr.remove(); pngBtn.disabled = false; return;
+  }
+  ifr.remove(); pngBtn.disabled = false; pngBtn.innerHTML = label;
+});
+window.addEventListener('resize', fitIg);
+/* language: one page, two registers and two titles; #en, #en-instagram, #en-vse keep the English view in links */
+function setLang(en){
+  document.body.classList.toggle('en', en);
+  document.documentElement.lang = en ? 'en' : 'cs';
+  document.title = en ? T.en.title : T.cs.title;
+  fitIg();
+}
+const DEFAULT_EN = false;
+document.getElementById('langBtn').addEventListener('click', e => { e.preventDefault(); setLang(!document.body.classList.contains('en')); });
+const h0 = location.hash.slice(1);
+if (h0 === 'cs' || h0.startsWith('cs-')) setLang(false);
+else if (DEFAULT_EN || h0 === 'en' || h0.startsWith('en-')) setLang(true);
+if (/(^|-)vse$/.test(h0)) all(true);
+if (/(^|-)instagram$/.test(h0)) setIg(true);
+
+/* pixel titles: a fine square grid; every letter is one block of the same size, placed with random vertical steps
+   so the blocks step against each other; snakes (static + pointer trail) join and surround the words */
+function makeTitle(box, g, cfg){
+  const {FC,FR,bw,bh,gap,step,range,thick,words,tails,seed:s0,trailMs}=cfg; const tstep=cfg.tstep||step, tthick=cfg.tthick||thick;
+  const fine=document.createElement('div'); fine.className='tfine'; fine.style.gridTemplateColumns=`repeat(${FC},minmax(0,1fr))`; g.appendChild(fine);
+  const cells=[]; for(let i=0;i<FC*FR;i++){const d=document.createElement('div');d.className='cell';fine.appendChild(d);cells.push(d);}
+  const idx=(r,c)=>r*FC+c, inb=(r,c)=>r>=0&&c>=0&&r<FR&&c<FC;
+  let seed=s0; const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+  const owner=new Map(), glyphs=[], ends=[];
+  const own=(r,c,wi)=>{if(inb(r,c))owner.set(idx(r,c),wi);};
+  words.forEach(([w,base,c0],wi)=>{
+    let c=c0, prevR=null;
+    [...w].forEach((ch,i)=>{
+      let r=base;
+      if(prevR!==null){
+        let k; do{k=Math.round((rnd()*2-1)*range);}while(k===0&&rnd()<.6);
+        r=Math.max(base-range*step,Math.min(base+range*step,prevR+k*step));
+      }
+      r=Math.max(0,Math.min(FR-bh,r));
+      if(gap&&prevR!==null){const top=Math.max(prevR,r),bot=Math.min(prevR,r)+bh;for(let rr=top;rr<bot;rr++)for(let k=1;k<=gap;k++)own(rr,c-k,wi);}
+      for(let dr=0;dr<bh;dr++)for(let dc=0;dc<bw;dc++)own(r+dr,c+dc,wi);
+      const gl=document.createElement('div');gl.className='glyph';gl.dataset.word=wi;
+      gl.style.left=(c/FC*100)+'%';gl.style.top=(r/FR*100)+'%';gl.style.width=(bw/FC*100)+'%';gl.style.height=(bh/FR*100)+'%';
+      gl.innerHTML='<span>'+ch+'</span>';g.appendChild(gl);glyphs.push(gl);
+      const mid=r+Math.round((bh-thick)/2);
+      if(i===0)ends.push({s:[mid,c-thick]});
+      prevR=r; c+=bw+gap;
+      if(i===w.length-1)ends[wi].e=[mid,c-gap];
+    });
+  });
+  for(const [k,wi] of owner){const d=cells[k];d.classList.add('wc');d.dataset.word=wi;
+    const r=Math.floor(k/FC),c=k%FC,same=(rr,cc)=>inb(rr,cc)&&owner.get(idx(rr,cc))===wi;
+    if(!same(r-1,c))d.style.setProperty('--t','2px');if(!same(r+1,c))d.style.setProperty('--b','2px');
+    if(!same(r,c-1))d.style.setProperty('--l','2px');if(!same(r,c+1))d.style.setProperty('--r','2px');
+    /* inner (concave) corners: both side neighbours belong to the word but the diagonal does not, so close the outline exactly in the corner */
+    if(same(r-1,c)&&same(r,c-1)&&!same(r-1,c-1))d.style.setProperty('--tl','2px');
+    if(same(r-1,c)&&same(r,c+1)&&!same(r-1,c+1))d.style.setProperty('--tr','2px');
+    if(same(r+1,c)&&same(r,c-1)&&!same(r+1,c-1))d.style.setProperty('--bl','2px');
+    if(same(r+1,c)&&same(r,c+1)&&!same(r+1,c+1))d.style.setProperty('--br','2px');}
+  { const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'), byWord={};
+    svg.setAttribute('class','wsvg'); svg.setAttribute('viewBox',`0 0 ${FC} ${FR}`); svg.setAttribute('preserveAspectRatio','none'); svg.setAttribute('aria-hidden','true');
+    for(const [k,wi] of owner)(byWord[wi]=byWord[wi]||[]).push(k);
+    for(const wi in byWord){const ks=byWord[wi].sort((x,y)=>x-y), same=(rr,cc)=>inb(rr,cc)&&owner.get(idx(rr,cc))===+wi;
+      let f='',st='';
+      for(let n=0;n<ks.length;){const r=Math.floor(ks[n]/FC),c0=ks[n]%FC;let c=c0;while(n+1<ks.length&&ks[n+1]===ks[n]+1&&Math.floor(ks[n+1]/FC)===r){n++;c++;}n++;f+=`M${c0} ${r}h${c-c0+1}v1h${-(c-c0+1)}z`;}
+      for(const k of ks){const r=Math.floor(k/FC),c=k%FC;
+        if(!same(r-1,c))st+=`M${c} ${r}h1`; if(!same(r+1,c))st+=`M${c} ${r+1}h1`;
+        if(!same(r,c-1))st+=`M${c} ${r}v1`; if(!same(r,c+1))st+=`M${c+1} ${r}v1`;}
+      const gEl=document.createElementNS(NS,'g'); gEl.setAttribute('class','wo'); gEl.dataset.word=wi;
+      gEl.innerHTML=`<path class="f" d="${f}"/><path class="s" d="${st}"/>`; svg.appendChild(gEl);}
+    g.appendChild(svg); }
+  const paint=(r,c)=>{for(let dr=0;dr<thick;dr++)for(let dc=0;dc<thick;dc++){if(inb(r+dr,c+dc)&&!owner.has(idx(r+dr,c+dc)))cells[idx(r+dr,c+dc)].classList.add('on');}};
+  const route=(a,b)=>{let [r,c]=a;const [r1,c1]=b;const mid=c+Math.round((c1-c)/2/step)*step;
+    while(c!==mid){paint(r,c);c+=c<mid?1:-1;} while(r!==r1){paint(r,c);r+=r<r1?1:-1;} while(c!==c1){paint(r,c);c+=c<c1?1:-1;} paint(r,c);};
+  for(let i=0;i<ends.length-1;i++)route(ends[i].e,ends[i+1].s);
+  tails(route,ends);
+  g.addEventListener('click',e=>{const d=e.target.closest('.cell.wc');if(!d)return;const wi=d.dataset.word;
+    fine.querySelectorAll('.cell.wc[data-word="'+wi+'"]').forEach(x=>x.classList.toggle('w'));
+    glyphs.filter(x=>x.dataset.word===wi).forEach(x=>x.classList.toggle('w'));
+    g.querySelectorAll('.wsvg .wo[data-word="'+wi+'"]').forEach(x=>x.classList.toggle('w'));});
+  /* pointer trail: snapped to the grid step, stays for trailMs */
+  const trail=new Map(); let last=null, raf=0;
+  function mark(r,c){if(!inb(r,c))return;const i=idx(r,c);if(owner.has(i))return;cells[i].classList.add('trail');trail.set(i,performance.now());}
+  function blk(r,c){for(let dr=0;dr<tthick;dr++)for(let dc=0;dc<tthick;dc++)mark(r+dr,c+dc);}
+  function line(a,b){let [r0,c0]=a;const [r1,c1]=b;
+    while(c0!==c1){blk(r0,c0);c0+=c0<c1?tstep:-tstep;} while(r0!==r1){blk(r0,c0);r0+=r0<r1?tstep:-tstep;} blk(r0,c0);}
+  function tick(){const now=performance.now();for(const [i,t] of trail){if(now-t>trailMs){cells[i].classList.remove('trail');trail.delete(i);}}raf=trail.size?requestAnimationFrame(tick):0;}
+  box.addEventListener('pointermove',e=>{const rc=fine.getBoundingClientRect();const cs=rc.width/FC;
+    let c=Math.floor((e.clientX-rc.left)/cs), r=Math.floor((e.clientY-rc.top)/cs);
+    if(!inb(r,c)){last=null;return;}
+    c-=c%tstep; r-=r%tstep;
+    const p=[r,c]; if(last)line(last,p); else blk(r,c); last=p; if(!raf)raf=requestAnimationFrame(tick);});
+  box.addEventListener('pointerleave',()=>{last=null;});
+}
+makeTitle(document.getElementById('title'),document.getElementById('tgrid'),{
+  FC:104,FR:40,bw:6,bh:10,gap:0,step:2,range:2,thick:4,tstep:8,tthick:8,seed:7,trailMs:10000,
+  words:[["KOMU",6,4],["PATŘÍ",24,18],["ČESKÁ",8,52],["MÉDIA",26,68]],
+  tails:(route,ends)=>{route(ends[0].s,[32,0]);route(ends[3].e,[2,100]);}
+});
+makeTitle(document.getElementById('titleIg'),document.getElementById('tgridIg'),{
+  FC:192,FR:24,bw:6,bh:10,gap:0,step:2,range:2,thick:4,tstep:8,tthick:8,seed:5,trailMs:10000,
+  words:[["KOMU",4,22],["PATŘÍ",6,60],["ČESKÁ",10,102],["MÉDIA",4,144]],
+  tails:(route,ends)=>{route(ends[3].e,[2,188]);route(ends[0].s,[18,0]);}
+});
+makeTitle(document.getElementById('titleEn'),document.getElementById('tgridEn'),{
+  FC:104,FR:40,bw:6,bh:10,gap:0,step:2,range:2,thick:4,tstep:8,tthick:8,seed:7,trailMs:10000,
+  words:[["WHO",6,6],["OWNS",24,20],["CZECH",8,52],["MEDIA",26,68]],
+  tails:(route,ends)=>{route(ends[0].s,[32,0]);route(ends[3].e,[2,100]);}
+});
+makeTitle(document.getElementById('titleIgEn'),document.getElementById('tgridIgEn'),{
+  FC:192,FR:24,bw:6,bh:10,gap:0,step:2,range:2,thick:4,tstep:8,tthick:8,seed:5,trailMs:10000,
+  words:[["WHO",4,22],["OWNS",6,56],["CZECH",10,96],["MEDIA",4,142]],
+  tails:(route,ends)=>{route(ends[3].e,[2,188]);route(ends[0].s,[18,0]);}
+});
+/* phone only (CSS decides): extra squares in the web titles, snapped to the 8-cell trail grid */
+const MOBILE_BLOCKS = [[28,0],[14,24],[12,48],[20,48],[12,92],[24,96]];
+/* small enclosed white holes (up to 6 cells) look like stray teeth: fill them, first for the base title, then with the phone squares */
+function fillHoles(cells, FC, FR, isBlack, cls){
+  const seen = new Uint8Array(FC * FR);
+  for (let k = 0; k < FC * FR; k++) { if (seen[k] || isBlack(cells[k])) continue;
+    const comp = [k], st = [k]; seen[k] = 1; let open = false;
+    while (st.length) { const q = st.pop(), r = Math.floor(q / FC), c = q % FC;
+      if (r === 0 || c === 0 || r === FR - 1 || c === FC - 1) open = true;
+      for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) { const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= FR || cc >= FC) continue;
+        const n = rr * FC + cc; if (seen[n] || isBlack(cells[n])) continue; seen[n] = 1; comp.push(n); st.push(n); } }
+    if (!open && comp.length <= 6) comp.forEach(n => cells[n].classList.add(cls)); }
+}
+['tgrid','tgridEn'].forEach(id => { const fn = document.querySelector('#' + id + ' .tfine'); if (!fn) return; const cells = fn.children;
+  const base = e => e.classList.contains('wc') || e.classList.contains('on');
+  fillHoles(cells, 104, 40, base, 'on');
+  MOBILE_BLOCKS.forEach(([r0, c0]) => { for (let r = r0; r < r0 + 8 && r < 40; r++) for (let c = c0; c < c0 + 8 && c < 104; c++) {
+    const cell = cells[r * 104 + c]; if (cell && !cell.classList.contains('wc')) cell.classList.add('mx'); } });
+  fillHoles(cells, 104, 40, e => base(e) || e.classList.contains('mx'), 'mx'); });
+/* intro: for the first 6 s, a few random 8x8 squares wander across the web title, then it settles */
+(function introSquares(){
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  const FC = 104, FR = 40, S = 8, grids = ['tgrid','tgridEn'].map(id => document.querySelector('#' + id + ' .tfine')).filter(Boolean);
+  if (!grids.length) return;
+  const rnd = n => Math.floor(Math.random() * n), cols = Math.floor(FC / S), rows = Math.floor(FR / S);
+  const walkers = Array.from({length: 5}, () => ({r: rnd(rows), c: rnd(cols), tail: []}));
+  const paint = (cls, on) => grids.forEach(g => { for (const [r0, c0] of cls) for (let r = r0 * S; r < r0 * S + S; r++) for (let c = c0 * S; c < c0 * S + S; c++) {
+    const cell = g.children[r * FC + c]; if (cell && !cell.classList.contains('wc')) cell.classList.toggle('fl', on); } });
+  const t0 = performance.now();
+  const id = setInterval(() => {
+    const old = walkers.flatMap(w => w.tail); paint(old, false);
+    if (performance.now() - t0 > 6000) { clearInterval(id); return; }
+    walkers.forEach(w => {
+      const [dr, dc] = [[0,1],[0,-1],[1,0],[-1,0],[0,1],[0,-1]][rnd(6)];
+      w.r = Math.min(rows - 1, Math.max(0, w.r + dr)); w.c = Math.min(cols - 1, Math.max(0, w.c + dc));
+      w.tail.unshift([w.r, w.c]); w.tail.length = Math.min(w.tail.length, 2);
+    });
+    paint(walkers.flatMap(w => w.tail), true);
+  }, 110);
+})();
+fitIg();
+</script>
+
+</body>
+</html>
